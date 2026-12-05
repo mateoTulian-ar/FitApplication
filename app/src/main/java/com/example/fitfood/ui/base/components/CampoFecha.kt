@@ -1,0 +1,78 @@
+package com.example.fitfood.ui.base.components
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.example.fitfood.R
+import java.text.SimpleDateFormat
+import java.util.Date
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CampoFecha(
+    modifier: Modifier = Modifier,
+    valor: String,
+    onFechaSeleccionada: (String) -> Unit,
+    etiqueta: String = stringResource(R.string.etiqueta_fecha_nacimiento)
+) {
+    var abierto by remember { mutableStateOf(false) }
+    val estado = rememberDatePickerState()
+
+    Box(
+        modifier = modifier
+            .clickable { abierto = true }
+    ) {
+        OutlinedTextField(
+            value = valor,
+            onValueChange = {},
+            enabled = false,
+            colors = OutlinedTextFieldDefaults.colors(
+                disabledTextColor = MaterialTheme.colorScheme.onSurface,
+                disabledBorderColor = MaterialTheme.colorScheme.outline,
+                disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                disabledTrailingIconColor = MaterialTheme.colorScheme.onSurfaceVariant
+            ),
+            label = { Text(etiqueta) },
+            trailingIcon = {
+                Icon(Icons.Default.DateRange, contentDescription = "Abrir calendario")
+            },
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+
+    if (abierto) {
+        DatePickerDialog(
+            onDismissRequest = { abierto = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    // Acá obtuve ayuda de la ia porque no sabía como hacer para que se abra el DataPickcer
+                    estado.selectedDateMillis?.let {
+                        onFechaSeleccionada(SimpleDateFormat("dd/MM/yyyy").format(Date(it)))
+                    }
+                    abierto = false
+                }) { Text(stringResource(R.string.text_confirmacion_datePicker)) }
+            }
+        ) {
+            DatePicker(state = estado)
+        }
+    }
+}

@@ -1,0 +1,43 @@
+package com.example.fitfood.ui.editar_rutina.components
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import com.example.fitfood.R
+import com.example.fitfood.ui.base.components.CampoFecha
+import com.example.fitfood.ui.base.components.CampoTexto
+
+@Composable
+fun FilaDuracionFecha(
+    duracion: String,
+    onDuracionChange: (String) -> Unit,
+    fechaInicio: String,
+    onFechaInicioChange: (String) -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        CampoTexto(
+            valor = duracion,
+            onValorChange = onDuracionChange,
+            etiqueta = "Minutos",
+            icono = Icons.Default.Timer,
+            tipoTeclado = KeyboardType.Number,
+            modifier = Modifier.weight(1f)
+        )
+        CampoFecha(
+            valor = fechaInicio,
+            onFechaSeleccionada = onFechaInicioChange,
+            etiqueta = stringResource(R.string.text_fecha_inicio_editarRutina),
+            modifier = Modifier.weight(1f)
+        )
+    }
+}
