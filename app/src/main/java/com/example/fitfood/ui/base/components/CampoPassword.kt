@@ -25,7 +25,6 @@ fun CampoPassword(
         value = valor,
         onValueChange = onValorChange,
         label = { Text(stringResource(R.string.label_text_contraseña)) },
-        placeholder = { Text(stringResource(R.string.text_aviso_ochoCaracteress)) },
         leadingIcon = {
             Icon(
                 imageVector = Icons.Default.Lock,

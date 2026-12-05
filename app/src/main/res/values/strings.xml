@@ -1,22 +1,30 @@
 <resources>
+    <!-- General -->
     <string name="app_name">FitFood</string>
-    <string name="volver">Icono de una flecha para volver atrás\n</string>
     <string name="cabecera_top_bar">FitFood</string>
-    <string name="imagen_pesas">Imagen de una pesa\n</string>
+    <string name="volver">Icono de una flecha para volver atrás</string>
+
+    <!-- Pantalla de registro -->
     <string name="mensaje_bienvenida">Únete a FitFood</string>
-    <string name="iconoListoSexo">Icono de un tic para ver que sexo eligió</string>
-    <string name="sexo_text">Sexo</string>
-    <string name="nivel_text">Nivel\n</string>
+    <string name="imagen_pesas">Imagen de una pesa</string>
+    <string name="label_text_contraseña">Contraseña</string>
     <string name="etiqueta_fecha_nacimiento">Fecha de nacimiento</string>
     <string name="text_confirmacion_datePicker">Aceptar</string>
-    <string name="label_text_contraseña">Contraseña</string>
-    <string name="guardar_cambiosDeRutina">Guardar cambios</string>
-    <string name="text_fecha_inicio_editarRutina">Fecha de inicio</string>
-    <string name="text_crear_cuenta">Crear cuenta</string>
-    <string name="text_objetivo">Objetivo\n</string>
+    <string name="sexo_text">Sexo</string>
+    <string name="iconoListoSexo">Icono de un tic para ver que sexo eligió</string>
+    <string name="text_objetivo">Objetivo</string>
     <string name="text_recibir_recordatorios">Recibir recordatorios</string>
-    <string name="avisos_entrenos_comidas">Avisos para registrar comidas y entrenos</string>
+    <string name="avisos_entrenos_comidas">Avisos para recordarte tus entrenamientos</string>
+    <string name="text_crear_cuenta">Crear cuenta</string>
     <string name="text_tienes_cuenta">¿Ya tenes cuenta?</string>
+    <string name="mensaje_bienvenida2">Come mejor y entrena con un plan hecho para ti</string>
+
+    <!-- Pantalla de editar rutina -->
+    <string name="nivel_text">Nivel</string>
+    <string name="text_fecha_inicio_editarRutina">Fecha de inicio</string>
+    <string name="guardar_cambiosDeRutina">Guardar cambios</string>
+
+    <!-- Pantalla de lista de rutinas -->
     <string name="icono_representa_tipo_ejercicio">Icono que representa el tipo de ejercicio en la lista de rutina</string>
     <string name="icono_cronometro">Icono que refleja la duración del tiempo de la rutina</string>
     <string name="activa">Activa</string>
