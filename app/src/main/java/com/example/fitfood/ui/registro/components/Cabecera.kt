@@ -65,7 +65,7 @@ fun Cabecera() {
                 style = MaterialTheme.typography.titleLarge
             )
             Text(
-                text = stringResource(R.string.mensaje_bienvenida2),
+                text = stringResource(R.string.text_crear_cuenta),
                 color = MaterialTheme.colorScheme.onSecondary.copy(alpha = 0.8f),
                 style = MaterialTheme.typography.titleSmall
             )

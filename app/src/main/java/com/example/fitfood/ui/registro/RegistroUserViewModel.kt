@@ -48,7 +48,7 @@ class RegistroUserViewModel : ViewModel() {
      *
      * @param nuevaPassword contraseña escrita por el usuario.
      */
-    fun onContraseñaChanged(nuevaPassword: String){
+    fun onPasswordChanged(nuevaPassword: String){
         state = state.copy(password = nuevaPassword)
     }
     /**

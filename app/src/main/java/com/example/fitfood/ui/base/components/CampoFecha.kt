@@ -1,5 +1,6 @@
 package com.example.fitfood.ui.base.components
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,6 +39,7 @@ import java.util.Date
  * @param onFechaSeleccionada se llama con la fecha elegida, ya formateada como texto.
  * @param etiqueta texto de la etiqueta del campo. Si no se pasa, usa la de fecha de nacimiento.
  */
+@SuppressLint("SimpleDateFormat")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CampoFecha(

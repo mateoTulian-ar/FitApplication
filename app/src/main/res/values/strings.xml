@@ -29,4 +29,15 @@
     <string name="icono_cronometro">Icono que refleja la duración del tiempo de la rutina</string>
     <string name="activa">Activa</string>
     <string name="inactiva">Inactiva</string>
+
+    <!-- Pantalla de inicio -->
+    <string name="home_titulo">Bienvenido a FitFood</string>
+    <string name="home_subtitulo">Crea tus rutinas, registra cada serie y mira cómo progresas</string>
+    <string name="home_crear_rutinas_titulo">Crea tus rutinas</string>
+    <string name="home_crear_rutinas_descripcion">Elige ejercicios, series y descansos a tu medida</string>
+    <string name="home_registrar_serie_titulo">Registra cada serie</string>
+    <string name="home_registrar_serie_descripcion">Apunta repeticiones y peso mientras entrenas</string>
+    <string name="home_progreso_titulo">Mira tu progreso</string>
+    <string name="home_progreso_descripcion">Gráficas de tu fuerza y tu peso semana a semana</string>
+    <string name="text_iniciar_sesion">Iniciar sesión</string>
 </resources>

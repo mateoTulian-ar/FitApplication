@@ -10,13 +10,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
 import com.example.fitfood.ui.base.components.TopBar
-import com.example.fitfood.ui.editar_rutina.EditarRutinaScreen
-import com.example.fitfood.ui.editar_rutina.EditarRutinaViewModel
-import com.example.fitfood.ui.lista_rutinas.ListaRutinasScreen
 import com.example.fitfood.ui.navigation.AppNavHost
 import com.example.fitfood.ui.navigation.Routes
-import com.example.fitfood.ui.registro.RegistroUserScreen
-import com.example.fitfood.ui.registro.RegistroUserViewModel
 import com.example.fitfood.ui.theme.FitFoodTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -29,13 +24,6 @@ import dagger.hilt.android.AndroidEntryPoint
  */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
-    /**
-     * Se ejecuta al crear la Activity. Activa el modo edge-to-edge, crea el NavController
-     * y define el contenido de la pantalla.
-     *
-     * @param savedInstanceState estado guardado cuando la Activity se vuelve a crear (por
-     * ejemplo al girar el celular). La primera vez llega en null.
-     */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -46,7 +34,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     topBar = {
                         TopBar(
-                            onBackClick = { navController.popBackStack() },
+                            onBackClick = { navController.navigate(Routes.HOME) },
                             onEditClick = {navController.navigate(Routes.EDIT)},
                             onRegistroClick = {navController.navigate(Routes.REGISTRO)},
                             onListClick = {navController.navigate(Routes.LIST)}

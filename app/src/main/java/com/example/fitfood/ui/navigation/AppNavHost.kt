@@ -6,7 +6,9 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.fitfood.ui.editar_rutina.EditarRutinaScreen
+import com.example.fitfood.ui.home.HomeScreen
 import com.example.fitfood.ui.lista_rutinas.ListaRutinasScreen
 import com.example.fitfood.ui.registro.RegistroUserScreen
 
@@ -26,8 +28,14 @@ import com.example.fitfood.ui.registro.RegistroUserScreen
 fun AppNavHost(modifier: Modifier = Modifier, navController: NavHostController) {
     NavHost(
         navController = navController,
-        startDestination = Routes.REGISTRO
+        startDestination = Routes.HOME
     ) {
+        composable(Routes.HOME) {
+            HomeScreen(
+                modifier = modifier,
+                onCreateAccountClick = { navController.navigate(Routes.REGISTRO) }
+            )
+        }
         composable(Routes.LIST) {
             ListaRutinasScreen(
                 modifier = modifier,
