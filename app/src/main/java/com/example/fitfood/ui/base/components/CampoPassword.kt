@@ -15,6 +15,14 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import com.example.fitfood.R
 
+/**
+ * Campo de texto para la contraseña. Oculta los caracteres con puntos, muestra un candado a
+ * la izquierda y abre el teclado de tipo contraseña.
+ *
+ * @param valor texto actual de la contraseña.
+ * @param onValorChange se llama cada vez que el usuario escribe o borra algo.
+ * @param modifier modificador opcional. El campo ocupa al completo el ancho de todas formas.
+ */
 @Composable
 fun CampoPassword(
     valor: String,

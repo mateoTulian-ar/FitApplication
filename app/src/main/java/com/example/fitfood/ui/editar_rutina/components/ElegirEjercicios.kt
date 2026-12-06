@@ -19,6 +19,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
+/**
+ * Selector de ejercicios. Arriba muestra cuántos hay seleccionados y debajo una fila con
+ * scroll horizontal ([LazyRow]) con un chip por ejercicio.
+ *
+ * @param modifier modificador opcional.
+ * @param opcionesEjercicios todos los ejercicios que se pueden elegir.
+ * @param ejerciciosSeleccionados ejercicios que eligió el usuario. Se usan para el contador.
+ * @param onEjercicioClick se llama con el ejercicio que se tocó.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ElegirEjercicios(
@@ -61,7 +70,7 @@ fun ElegirEjercicios(
                     ),
                     border = FilterChipDefaults.filterChipBorder(
                         enabled = true,
-                        selected = opcionesEjercicios.contains(it),
+                        selected = ejerciciosSeleccionados.contains(it),
                         borderColor = MaterialTheme.colorScheme.outline,
                         selectedBorderColor = MaterialTheme.colorScheme.primary
                     )

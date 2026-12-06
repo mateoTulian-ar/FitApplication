@@ -21,6 +21,13 @@ import com.example.fitfood.ui.registro.RegistroUserEvents
 import com.example.fitfood.ui.registro.RegistroUserState
 import com.example.fitfood.R
 
+/**
+ * Bloque con los campos de datos personales: nombre, apellidos, email, contraseña y fecha de
+ * nacimiento. Debajo del email y de la contraseña hay un texto chico de ayuda.
+ *
+ * @param registroUserState valores actuales de cada campo.
+ * @param registroUserEvents funciones que se llaman al modificar cada campo.
+ */
 @Composable
 fun DatosUser(
     registroUserState: RegistroUserState,
@@ -64,7 +71,7 @@ fun DatosUser(
 
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             CampoPassword(
-                valor = registroUserState.contraseña,
+                valor = registroUserState.password,
                 onValorChange = registroUserEvents.onPasswordChange,
             )
             Text(

@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -20,7 +19,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
-import com.example.fitfood.ui.base.components.TopBar
 import com.example.fitfood.ui.registro.components.BotonCrearCuenta
 import com.example.fitfood.ui.registro.components.Cabecera
 import com.example.fitfood.ui.registro.components.DatosUser
@@ -30,6 +28,14 @@ import com.example.fitfood.ui.registro.components.Notificaciones
 import com.example.fitfood.ui.registro.components.TextoIniciarSesion
 import com.example.fitfood.ui.theme.FitFoodTheme
 
+/**
+ * Pantalla de registro de usuario. Conecta el ViewModel con la parte visual: arma los
+ * [RegistroUserEvents] y le pasa todo a [RegistroUserContent]. Por ahora las opciones de
+ * sexo y de objetivo están escritas a mano.
+ *
+ * @param modifier modificador recibido desde el AppNavHost.
+ * @param viewModel ViewModel con el estado del formulario. Lo da Hilt desde el AppNavHost.
+ */
 @Composable
 fun RegistroUserScreen(modifier: Modifier = Modifier, viewModel: RegistroUserViewModel) {
     val listaSexo = listOf("Hombre", "Mujer", "Otro")
@@ -53,6 +59,17 @@ fun RegistroUserScreen(modifier: Modifier = Modifier, viewModel: RegistroUserVie
     )
 }
 
+/**
+ * Contenido visual del registro: cabecera, datos personales, sexo, objetivo, notificaciones y
+ * los botones del final. No depende del ViewModel, por eso se puede usar en las previews
+ * con datos de ejemplo.
+ *
+ * @param modifier modificador de la columna principal.
+ * @param registroUserState datos actuales del formulario.
+ * @param registroUserEvents funciones que se llaman cuando el usuario cambia algo.
+ * @param opcionesSexo opciones que se muestran como chips en la sección de sexo.
+ * @param opcionesObjetivo opciones del desplegable de objetivo.
+ */
 @Composable
 fun RegistroUserContent(
     modifier: Modifier = Modifier,
@@ -108,6 +125,9 @@ fun RegistroUserContent(
     }
 }
 
+/**
+ * Preview del selector de sexo con una lista de ejemplo.
+ */
 @Preview(showBackground = true)
 @Composable
 fun PreviewElegirSexo() {
@@ -121,7 +141,9 @@ fun PreviewElegirSexo() {
     )
 }
 
-// Pantalla completa en modo claro
+/**
+ * Preview de la pantalla de registro completa en modo claro, con datos de ejemplo.
+ */
 @Preview(name = "Registro - Claro", showBackground = true, showSystemUi = true)
 @Composable
 fun PreviewRegistroClaro() {
@@ -134,7 +156,7 @@ fun PreviewRegistroClaro() {
                 nombre = "Mateo",
                 apellidos = "Tuliam",
                 email = "mateo@mail.com",
-                contraseña = "123456789"
+                password = "123456789"
             ),
             registroUserEvents = RegistroUserEvents(
                 onNombreChange = {},

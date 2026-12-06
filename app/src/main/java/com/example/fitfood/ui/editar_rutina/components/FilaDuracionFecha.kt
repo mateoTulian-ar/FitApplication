@@ -14,6 +14,15 @@ import com.example.fitfood.R
 import com.example.fitfood.ui.base.components.CampoFecha
 import com.example.fitfood.ui.base.components.CampoTexto
 
+/**
+ * Fila con dos campos a la par: la duración en minutos (abre el teclado numérico) y la fecha
+ * de inicio de la rutina.
+ *
+ * @param duracion minutos que dura la rutina, como texto.
+ * @param onDuracionChange se llama cuando cambian los minutos.
+ * @param fechaInicio fecha de inicio con formato `dd/MM/yyyy`.
+ * @param onFechaInicioChange se llama con la fecha elegida en el calendario.
+ */
 @Composable
 fun FilaDuracionFecha(
     duracion: String,

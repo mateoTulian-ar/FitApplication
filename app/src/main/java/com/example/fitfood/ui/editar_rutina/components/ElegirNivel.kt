@@ -17,6 +17,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
 
+/**
+ * Fila de chips para elegir el nivel de la rutina. Funciona igual que el selector de sexo
+ * del registro: solo uno puede estar marcado y lleva una tilde.
+ *
+ * @param modifier modificador opcional.
+ * @param opcionesNivel niveles que se muestran, uno por chip.
+ * @param nivelSeleccionado nivel marcado en este momento.
+ * @param onNivelChange se llama con el nivel que tocó el usuario.
+ */
 @Composable
 fun ElegirNivel(
     modifier: Modifier = Modifier,

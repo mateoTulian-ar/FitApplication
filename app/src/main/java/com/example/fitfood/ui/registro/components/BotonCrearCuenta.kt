@@ -13,6 +13,13 @@ import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
 
 
+/**
+ * Botón principal del registro para crear la cuenta. Ocupa al completo el ancho y tiene los bordes
+ * redondeados.
+ *
+ * @param modifier modificador opcional.
+ * @param onClick acción que se ejecuta al tocarlo.
+ */
 @Composable
 fun BotonCrearCuenta(
     modifier: Modifier = Modifier,

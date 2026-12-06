@@ -20,8 +20,22 @@ import com.example.fitfood.ui.registro.RegistroUserViewModel
 import com.example.fitfood.ui.theme.FitFoodTheme
 import dagger.hilt.android.AndroidEntryPoint
 
+/**
+ * Activity principal y única de la app.
+ *
+ * Arma la estructura general con Compose: aplica el tema [FitFoodTheme], pone la [TopBar]
+ * arriba y debajo carga el [AppNavHost], que muestra la pantalla que corresponde según la
+ * ruta. Lleva [AndroidEntryPoint] para que Hilt pueda darle los ViewModels a las pantallas.
+ */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+    /**
+     * Se ejecuta al crear la Activity. Activa el modo edge-to-edge, crea el NavController
+     * y define el contenido de la pantalla.
+     *
+     * @param savedInstanceState estado guardado cuando la Activity se vuelve a crear (por
+     * ejemplo al girar el celular). La primera vez llega en null.
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

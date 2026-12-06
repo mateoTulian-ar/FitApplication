@@ -13,6 +13,21 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
+/**
+ * Campo de texto reutilizable con un icono a la izquierda. Lo usan tanto el registro como
+ * editar rutina, así todos los campos de la app se ven iguales.
+ *
+ * @param valor texto que muestra el campo.
+ * @param onValorChange se llama con el texto nuevo cada vez que cambia.
+ * @param etiqueta texto de la etiqueta flotante.
+ * @param icono icono que aparece a la izquierda.
+ * @param modifier modificador opcional.
+ * @param placeholder texto de ejemplo que se ve mientras el campo está vacío.
+ * @param tipoTeclado tipo de teclado que se abre (texto, email, números, etc.).
+ * @param unaLineaSolo si es true el campo no permite saltos de línea.
+ * @param minimoDeLineas alto mínimo del campo medido en líneas. Sirve para textos largos
+ * como la descripción de una rutina.
+ */
 @Composable
 fun CampoTexto(
     valor: String,

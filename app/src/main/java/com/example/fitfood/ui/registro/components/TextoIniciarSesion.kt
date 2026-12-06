@@ -14,6 +14,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
 
+/**
+ * Fila centrada con el texto que pregunta si el usuario ya tiene cuenta y un botón para ir a
+ * iniciar sesión.
+ *
+ * @param modifier modificador opcional.
+ * @param onClick acción del botón "Inicia sesión".
+ */
 @Composable
 fun TextoIniciarSesion(
     modifier: Modifier = Modifier,

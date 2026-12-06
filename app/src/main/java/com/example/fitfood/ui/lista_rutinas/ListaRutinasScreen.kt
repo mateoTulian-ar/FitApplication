@@ -13,8 +13,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Balance
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.LocalFireDepartment
@@ -25,7 +27,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -38,9 +39,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.filled.Balance
-import com.example.fitfood.ui.base.components.TopBar
 import com.example.fitfood.ui.editar_rutina.components.CabeceraRutina
 import com.example.fitfood.ui.theme.AzulGanarMusculo
 import com.example.fitfood.ui.theme.FitFoodTheme
@@ -48,6 +46,12 @@ import com.example.fitfood.ui.theme.NaranjaPerderPeso
 import com.example.fitfood.ui.theme.RosaResistencia
 import com.example.fitfood.ui.theme.VerdeMantener
 
+/**
+ * Pantalla con la lista de rutinas del usuario. Por ahora arma una lista de rutinas de prueba
+ * y se la pasa a [ListaRutinasContent].
+ *
+ * @param modifier modificador recibido desde el AppNavHost. Todavía no se le aplica al contenido.
+ */
 @Composable
 fun ListaRutinasScreen(modifier: Modifier = Modifier) {
     val rutinasFalsas = listOf(
@@ -106,6 +110,11 @@ fun ListaRutinasScreen(modifier: Modifier = Modifier) {
     ListaRutinasContent(rutinas = rutinasFalsas)
 }
 
+/**
+ * Muestra la cabecera con el resumen de rutinas y, debajo, la lista.
+ *
+ * @param rutinas rutinas que se van a mostrar.
+ */
 @Composable
 fun ListaRutinasContent(rutinas: List<Rutina>) {
     Column(
@@ -121,6 +130,13 @@ fun ListaRutinasContent(rutinas: List<Rutina>) {
 }
 
 
+/**
+ * Lista vertical de rutinas hecha con [LazyColumn], que solo dibuja las tarjetas que entran
+ * en pantalla. A cada tarjeta le pasa el color que corresponde a su objetivo.
+ *
+ * @param modifier modificador opcional.
+ * @param rutinas rutinas que se van a mostrar.
+ */
 @Composable
 fun ListaRutinas(
     modifier: Modifier = Modifier,
@@ -149,6 +165,23 @@ fun ListaRutinas(
     }
 }
 
+/**
+ * Tarjeta con los datos de una rutina: icono, nombre, nivel, duración, cantidad de ejercicios,
+ * objetivo y la etiqueta de activa o inactiva.
+ *
+ * El fondo y el borde usan el mismo color del icono pero más transparente (con
+ * `copy(alpha = ...)`), así cada objetivo tiene su color sin declarar tonos de más.
+ *
+ * @param modifier modificador opcional.
+ * @param icono icono de la rutina.
+ * @param colorIcono color del objetivo. Se usa en el icono, el fondo y el borde.
+ * @param nombreRutina nombre de la rutina.
+ * @param nivelRutina nivel de la rutina.
+ * @param duracionRutina duración, por ejemplo "45 min".
+ * @param numeroEjercicio cantidad de ejercicios, por ejemplo "4 ejercicios".
+ * @param objetivoDelEjercicio objetivo de la rutina.
+ * @param activa si la rutina está activa o no.
+ */
 @Composable
 fun CardListaRutina(
     modifier: Modifier = Modifier,
@@ -232,7 +265,10 @@ fun CardListaRutina(
 }
 
 /**
- * Función que sirve para ver el estado de la rutina
+ * Etiqueta que indica si la rutina está "Activa" o "Inactiva". Cuando está activa usa el color
+ * principal; si no, un gris suave.
+ *
+ * @param activa estado de la rutina.
  */
 @Composable
 fun EtiquetaEstado(activa: Boolean) {
@@ -252,7 +288,11 @@ fun EtiquetaEstado(activa: Boolean) {
 }
 
 /**
- * Funcion para que el icono y la card cambien y no sean siempre el mismo color
+ * Devuelve el color de cada objetivo, para que el icono y la tarjeta no sean siempre del mismo
+ * color. Si el objetivo no coincide con ninguno, usa el verde de mantener peso.
+ *
+ * @param objetivo texto del objetivo de la rutina.
+ * @return el color que le corresponde.
  */
 fun colorSegunObjetivo(objetivo: String): Color {
     return when (objetivo) {
@@ -264,6 +304,9 @@ fun colorSegunObjetivo(objetivo: String): Color {
 }
 
 
+/**
+ * Preview de la lista completa con rutinas de prueba.
+ */
 @Preview(showBackground = true)
 @Composable
 fun ListaRutinasPreview() {
@@ -324,6 +367,9 @@ fun ListaRutinasPreview() {
     }
 }
 
+/**
+ * Preview de una sola tarjeta de rutina en estado inactivo.
+ */
 @Preview(showBackground = true)
 @Composable
 fun CardListaRutinaPreview() {

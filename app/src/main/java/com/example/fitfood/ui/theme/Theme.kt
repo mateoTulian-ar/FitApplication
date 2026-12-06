@@ -12,6 +12,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
+/**
+ * Esquema de colores del modo oscuro. Al lado de cada línea está anotado en qué parte de la
+ * interfaz se ve ese color.
+ */
 private val DarkColorScheme = darkColorScheme(
     primary = SalviaOscuro, // Color principal: botones, chips seleccionados, switch activado, borde del campo con foco
     onPrimary = TextoSobreSalviaOscuro, // Texto e iconos encima del primary (ej. el texto "Crear cuenta" del botón)
@@ -26,6 +30,9 @@ private val DarkColorScheme = darkColorScheme(
     surfaceVariant = SuperficieOscuro  // Fondo de zonas destacadas: recuadro del switch, tarjetas de la lista
 )
 
+/**
+ * Esquema de colores del modo claro. Usa los mismos roles que [DarkColorScheme].
+ */
 private val LightColorScheme = lightColorScheme(
     primary = Salvia,   // Color principal: botones, chips seleccionados, switch activado, borde del campo con foco
     onPrimary = Color.White, // Texto e iconos encima del primary (ej. el texto "Crear cuenta" del botón)
@@ -51,6 +58,17 @@ private val LightColorScheme = lightColorScheme(
     */
 
 
+/**
+ * Tema de FitFood. Envuelve el contenido con [MaterialTheme] y elige el esquema de colores
+ * según el modo del sistema.
+ *
+ * @param darkTheme si es true se usan los colores oscuros. Por defecto toma lo que tenga
+ * configurado el celular.
+ * @param dynamicColor si es true y el dispositivo tiene Android 12 o superior, usa los colores
+ * dinámicos que Android saca del fondo de pantalla. Está en false para que la app mantenga
+ * siempre su propia paleta.
+ * @param content contenido que se dibuja con el tema aplicado.
+ */
 @Composable
 fun FitFoodTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

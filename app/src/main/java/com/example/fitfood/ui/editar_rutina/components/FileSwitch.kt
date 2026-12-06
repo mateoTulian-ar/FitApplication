@@ -9,10 +9,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Done
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButtonDefaults.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,6 +18,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
+/**
+ * Recuadro con un icono, un título, un subtítulo y un switch a la derecha. En editar rutina
+ * se usa para marcar si la rutina está activa.
+ *
+ * @param modifier modificador opcional.
+ * @param titulo texto principal.
+ * @param subtitulo texto de ayuda que va debajo del título.
+ * @param activado si el switch está prendido.
+ * @param onActivadoChange se llama con el valor nuevo al tocar el switch.
+ */
 @Composable
 fun FilaSwitch(
     modifier: Modifier = Modifier,

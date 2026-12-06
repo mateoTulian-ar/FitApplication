@@ -23,6 +23,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
 
+/**
+ * Fila de chips para elegir el sexo. Solo puede haber uno seleccionado, que se pinta con el
+ * color principal y lleva un tilde a la izquierda.
+ *
+ * @param modifier modificador opcional.
+ * @param opcionesSexo opciones que se muestran, una por chip.
+ * @param sexoSeleccionado opción que está marcada en este momento.
+ * @param onSexoChange se llama con la opción que tocó el usuario.
+ */
 @Composable
 fun ElegirSexo(
     modifier: Modifier = Modifier,
@@ -67,6 +76,9 @@ fun ElegirSexo(
 }
 
 
+/**
+ * Preview del selector de sexo. Guarda la opción en un estado local para poder probar los clicks.
+ */
 @Preview(showBackground = true)
 @Composable
 fun PreviewElegirSexo() {

@@ -18,6 +18,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
 
+/**
+ * Recuadro con un switch para activar los recordatorios de entrenamientos y comidas.
+ *
+ * @param modifier modificador opcional.
+ * @param activado si el switch está prendido.
+ * @param onActivadoChange se llama con el valor nuevo cuando el usuario toca el switch.
+ */
 @Composable
 fun Notificaciones(
     modifier: Modifier = Modifier,

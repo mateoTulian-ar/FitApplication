@@ -19,6 +19,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import com.example.fitfood.R
 
+/**
+ * Barra superior de la app. Tiene la flecha para volver y tres botones de acceso rápido:
+ * editar rutina, lista de rutinas y registro.
+ *
+ * @param onBackClick acción de la flecha de volver.
+ * @param onEditClick acción del botón de editar (lápiz).
+ * @param onRegistroClick acción del botón de registro (+).
+ * @param onListClick acción del botón de la lista de rutinas.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TopBar(
@@ -58,6 +67,12 @@ fun TopBar(
     )
 }
 
+/**
+ * Botón con icono que se usa dentro de la [TopBar] para ir a otra pantalla.
+ *
+ * @param onNavigationScreen acción que se ejecuta al tocar el botón.
+ * @param icono icono que se muestra.
+ */
 @Composable
 fun IconButtonField(onNavigationScreen: () -> Unit, icono: ImageVector) {
     IconButton(onClick = onNavigationScreen) {

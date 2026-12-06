@@ -23,6 +23,11 @@ import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
 import com.example.fitfood.ui.theme.FitFoodTheme
 
+/**
+ * Cabecera de la pantalla de registro. Muestra el logo de las pesas dentro de un círculo y,
+ * debajo, los dos mensajes de bienvenida. No recibe parámetros porque los textos salen de
+ * strings.xml.
+ */
 @Composable
 fun Cabecera() {
     Box(
@@ -68,6 +73,9 @@ fun Cabecera() {
     }
 }
 
+/**
+ * Preview de la cabecera del registro con el tema de la app.
+ */
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun PreviewCabecera(){

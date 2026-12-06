@@ -24,6 +24,13 @@ import com.example.fitfood.ui.editar_rutina.components.FilaDuracionFecha
 import com.example.fitfood.ui.editar_rutina.components.FilaSwitch
 import com.example.fitfood.ui.registro.components.ElegirObjetivo
 
+/**
+ * Pantalla para editar una rutina. Define las listas de niveles, objetivos y ejercicios,
+ * conecta los eventos con el ViewModel y le pasa todo a [EditarRutinaContent].
+ *
+ * @param modifier modificador recibido desde el AppNavHost.
+ * @param viewModel ViewModel de la pantalla. Lo da Hilt desde el AppNavHost.
+ */
 @Composable
 fun     EditarRutinaScreen(modifier: Modifier = Modifier, viewModel: EditarRutinaViewModel) {
     val nivelEntrenamiento = listOf("Principiante", "Intermedio", "Avanzado")
@@ -57,6 +64,18 @@ fun     EditarRutinaScreen(modifier: Modifier = Modifier, viewModel: EditarRutin
     )
 }
 
+/**
+ * Contenido visual de editar rutina. El nombre, el nivel, el objetivo y los ejercicios salen
+ * del estado. La cabecera, la descripción, la duración, la fecha, el switch y los botones
+ * todavía tienen valores de prueba y no están conectados al ViewModel.
+ *
+ * @param modifier modificador de la columna principal.
+ * @param editarRutinaState estado actual de la rutina.
+ * @param editarRutinaEvents funciones que se llaman cuando el usuario cambia algo.
+ * @param opcionesNivel niveles que se muestran como chips.
+ * @param opcionesObjetivo opciones del desplegable de objetivo.
+ * @param opcionesEjercicios ejercicios disponibles para agregar a la rutina.
+ */
 @Composable
 fun EditarRutinaContent(
     modifier: Modifier = Modifier,

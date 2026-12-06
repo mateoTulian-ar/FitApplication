@@ -23,6 +23,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
 
+/**
+ * Desplegable para elegir el objetivo. El campo es de solo lectura: al tocarlo se abre el
+ * menú con las opciones y, cuando se elige una, se cierra. Se usa en el registro y también en
+ * editar rutina.
+ *
+ * @param modifier modificador opcional.
+ * @param opcionesObjetivo opciones que aparecen en el menú.
+ * @param objetivoSeleccionado objetivo que se muestra en el campo.
+ * @param onObjetivoChange se llama con la opción elegida.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ElegirObjetivo(

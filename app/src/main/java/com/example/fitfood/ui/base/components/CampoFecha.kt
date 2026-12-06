@@ -26,6 +26,18 @@ import com.example.fitfood.R
 import java.text.SimpleDateFormat
 import java.util.Date
 
+/**
+ * Campo para elegir una fecha desde un calendario.
+ *
+ * El campo de texto está deshabilitado para que no se pueda escribir a mano. Al tocarlo se
+ * abre un [DatePickerDialog] y, cuando el usuario confirma, la fecha se devuelve con el
+ * formato `dd/MM/yyyy`.
+ *
+ * @param modifier modificador del contenedor del campo.
+ * @param valor fecha que se muestra en el campo.
+ * @param onFechaSeleccionada se llama con la fecha elegida, ya formateada como texto.
+ * @param etiqueta texto de la etiqueta del campo. Si no se pasa, usa la de fecha de nacimiento.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CampoFecha(
