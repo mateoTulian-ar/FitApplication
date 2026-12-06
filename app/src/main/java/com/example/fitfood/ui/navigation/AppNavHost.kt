@@ -14,7 +14,7 @@ import com.example.fitfood.ui.registro.RegistroUserScreen
 
 /**
  * Define el grafo de navegación: qué pantalla se muestra para cada ruta de [Routes].
- * La app arranca en la pantalla de registro.
+ * La app arranca en la pantalla home.
  *
  * Los ViewModels de editar rutina y de registro se piden con `hiltViewModel()`, así cada
  * pantalla recibe el suyo sin tener que crearlo a mano.
