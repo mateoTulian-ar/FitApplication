@@ -12,5 +12,6 @@ data class EditarRutinaState(
     val nombreRutina: String = "",
     val objetivoSeleccionado: String = "",
     val nivelSeleccionado: String = "",
-    val ejerciciosSeleccionados: List<String> = emptyList()
+    val ejerciciosSeleccionados: List<String> = emptyList(),
+    val rutinaActivada: Boolean = false
 )

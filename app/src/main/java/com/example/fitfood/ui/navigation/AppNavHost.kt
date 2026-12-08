@@ -39,6 +39,7 @@ fun AppNavHost(modifier: Modifier = Modifier, navController: NavHostController) 
         composable(Routes.LIST) {
             ListaRutinasScreen(
                 modifier = modifier,
+                onClickCardToEdit = {navController.navigate(Routes.EDIT)}
             )
         }
 

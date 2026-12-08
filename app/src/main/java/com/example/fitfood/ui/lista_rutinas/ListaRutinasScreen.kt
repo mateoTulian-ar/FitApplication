@@ -20,8 +20,6 @@ import androidx.compose.material.icons.filled.Balance
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.MonitorHeart
-import androidx.compose.material.icons.filled.MonitorWeight
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -36,12 +34,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
 import com.example.fitfood.ui.editar_rutina.components.CabeceraRutina
 import com.example.fitfood.ui.theme.AzulGanarMusculo
-import com.example.fitfood.ui.theme.FitFoodTheme
 import com.example.fitfood.ui.theme.NaranjaPerderPeso
 import com.example.fitfood.ui.theme.RosaResistencia
 import com.example.fitfood.ui.theme.VerdeMantener
@@ -53,7 +49,7 @@ import com.example.fitfood.ui.theme.VerdeMantener
  * @param modifier modificador recibido desde el AppNavHost. Todavía no se le aplica al contenido.
  */
 @Composable
-fun ListaRutinasScreen(modifier: Modifier = Modifier) {
+fun ListaRutinasScreen(modifier: Modifier = Modifier, onClickCardToEdit: () -> Unit) {
     val rutinasFalsas = listOf(
         Rutina(
             1,
@@ -107,7 +103,11 @@ fun ListaRutinasScreen(modifier: Modifier = Modifier) {
         ),
 
         )
-    ListaRutinasContent(rutinas = rutinasFalsas)
+    ListaRutinasContent(
+        rutinas = rutinasFalsas,
+        modifier = modifier,
+        onClickCardToEdit = onClickCardToEdit
+    )
 }
 
 /**
@@ -116,16 +116,23 @@ fun ListaRutinasScreen(modifier: Modifier = Modifier) {
  * @param rutinas rutinas que se van a mostrar.
  */
 @Composable
-fun ListaRutinasContent(rutinas: List<Rutina>) {
+fun ListaRutinasContent(
+    rutinas: List<Rutina>,
+    onClickCardToEdit: () -> Unit,
+    modifier: Modifier
+) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
     ) {
         CabeceraRutina(
             nombreRutina = "Mis rutinas",
             resumen = "5 rutinas 3 activas"
         )
-        ListaRutinas(rutinas = rutinas)
+        ListaRutinas(
+            rutinas = rutinas,
+            onClickCardToEdit = onClickCardToEdit
+        )
     }
 }
 
@@ -140,7 +147,8 @@ fun ListaRutinasContent(rutinas: List<Rutina>) {
 @Composable
 fun ListaRutinas(
     modifier: Modifier = Modifier,
-    rutinas: List<Rutina>
+    rutinas: List<Rutina>,
+    onClickCardToEdit: () -> Unit
 ) {
 
     LazyColumn(
@@ -159,7 +167,8 @@ fun ListaRutinas(
                 duracionRutina = it.duracion,
                 numeroEjercicio = it.numeroEjercicios,
                 objetivoDelEjercicio = it.objetivo,
-                activa = it.activa
+                activa = it.activa,
+                onClick = onClickCardToEdit
             )
         }
     }
@@ -192,9 +201,11 @@ fun CardListaRutina(
     duracionRutina: String,
     numeroEjercicio: String,
     objetivoDelEjercicio: String,
-    activa: Boolean
+    activa: Boolean,
+    onClick: () -> Unit
 ) {
     Card( // componente general
+        onClick = onClick,
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
@@ -300,90 +311,5 @@ fun colorSegunObjetivo(objetivo: String): Color {
         "Ganar masa muscular" -> AzulGanarMusculo
         "Mejorar resistencia" -> RosaResistencia
         else -> VerdeMantener
-    }
-}
-
-
-/**
- * Preview de la lista completa con rutinas de prueba.
- */
-@Preview(showBackground = true)
-@Composable
-fun ListaRutinasPreview() {
-    val rutinasFalsas = listOf(
-        Rutina(
-            1,
-            Icons.Default.LocalFireDepartment,
-            "Quema grasa full body",
-            "Principiante",
-            "45 min",
-            "4 ejercicios",
-            "Perder peso",
-            true
-        ),
-        Rutina(
-            2,
-            Icons.Default.FitnessCenter,
-            "Torso-pierna hipertrofia",
-            "Intermedio",
-            "60 min",
-            "4 ejercicios",
-            "Ganar masa muscular",
-            true
-        ),
-        Rutina(
-            3,
-            Icons.Default.Favorite,
-            "Cardio y core",
-            "Principiante",
-            "35 min",
-            "3 ejercicios",
-            "Mejorar resistencia",
-            true
-        ),
-        Rutina(
-            4,
-            Icons.Default.MonitorWeight,
-            "Mantenimiento general",
-            "Intermedio",
-            "50 min",
-            "4 ejercicios",
-            "Mantener peso",
-            false
-        ),
-        Rutina(
-            5,
-            Icons.Default.FitnessCenter,
-            "Fuerza avanzada 5x5",
-            "Avanzado",
-            "75 min",
-            "5 ejercicios",
-            "Ganar masa muscular",
-            false
-        )
-    )
-    FitFoodTheme {
-        ListaRutinas(rutinas = rutinasFalsas)
-    }
-}
-
-/**
- * Preview de una sola tarjeta de rutina en estado inactivo.
- */
-@Preview(showBackground = true)
-@Composable
-fun CardListaRutinaPreview() {
-    FitFoodTheme {
-        CardListaRutina(
-            modifier = Modifier.padding(16.dp),
-            icono = Icons.Default.MonitorHeart,
-            colorIcono = colorSegunObjetivo("Mejorar resistencia"),
-            nombreRutina = "Cardio y core",
-            nivelRutina = "Intermedio",
-            duracionRutina = "45 min",
-            numeroEjercicio = "4 ejercicios",
-            objetivoDelEjercicio = "Mejorar resistencia",
-            activa = false
-        )
     }
 }

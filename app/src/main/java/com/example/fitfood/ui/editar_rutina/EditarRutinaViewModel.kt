@@ -12,7 +12,7 @@ import javax.inject.Inject
  * [Inject] para que Hilt lo pueda crear. Por ahora solo maneja el nivel y el objetivo.
  */
 @HiltViewModel
-class EditarRutinaViewModel @Inject constructor(): ViewModel() {
+class EditarRutinaViewModel @Inject constructor() : ViewModel() {
     /**
      * Estado actual de la pantalla. Se lee desde afuera, pero solo el ViewModel lo puede cambiar.
      */
@@ -24,15 +24,24 @@ class EditarRutinaViewModel @Inject constructor(): ViewModel() {
      *
      * @param nuevoNivel nivel que tocó el usuario.
      */
-    fun onNivelChanged(nuevoNivel: String){
-        state = state.copy(nivelSeleccionado = nuevoNivel )
+    fun onNivelChanged(nuevoNivel: String) {
+        state = state.copy(nivelSeleccionado = nuevoNivel)
     }
+
     /**
      * Actualiza el objetivo seleccionado.
      *
      * @param nuevoObjetivos objetivo elegido en el desplegable.
      */
-    fun onObjetivoChanged(nuevoObjetivos: String){
+    fun onObjetivoChanged(nuevoObjetivos: String) {
         state = state.copy(objetivoSeleccionado = nuevoObjetivos)
+    }
+
+    fun onActiveChange(activada: Boolean) {
+        state = state.copy(rutinaActivada = activada)
+    }
+
+    fun onEjercicioChange(nuevoEjercicio: List<String>) {
+        state = state.copy(ejerciciosSeleccionados = nuevoEjercicio)
     }
 }

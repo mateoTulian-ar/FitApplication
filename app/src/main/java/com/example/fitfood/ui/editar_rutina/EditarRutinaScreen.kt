@@ -32,7 +32,7 @@ import com.example.fitfood.ui.registro.components.ElegirObjetivo
  * @param viewModel ViewModel de la pantalla. Lo da Hilt desde el AppNavHost.
  */
 @Composable
-fun     EditarRutinaScreen(modifier: Modifier = Modifier, viewModel: EditarRutinaViewModel) {
+fun EditarRutinaScreen(modifier: Modifier = Modifier, viewModel: EditarRutinaViewModel) {
     val nivelEntrenamiento = listOf("Principiante", "Intermedio", "Avanzado")
     val opcionesObjetivos =
         listOf("Perder peso", "Ganar masa muscular", "Mantener peso", "Mejorar resistencia")
@@ -50,9 +50,10 @@ fun     EditarRutinaScreen(modifier: Modifier = Modifier, viewModel: EditarRutin
     )
 
     val editarRutinaEvents = EditarRutinaEvents(
-        onNivelChange = { viewModel.onNivelChanged(it)},
-        onObjetivoChange = { viewModel.onObjetivoChanged(it)},
-        onEjercicioClick = { }
+        onNivelChange = { viewModel.onNivelChanged(it) },
+        onObjetivoChange = { viewModel.onObjetivoChanged(it) },
+        onEjercicioClick = {viewModel.onEjercicioChange(opcionesEjercicios)},
+        onActivdaChange = viewModel::onActiveChange
     )
     EditarRutinaContent(
         modifier = modifier,
@@ -144,7 +145,7 @@ fun EditarRutinaContent(
             modifier = Modifier.padding(horizontal = 16.dp)
         ) {
             ElegirEjercicios(
-                opcionesEjercicios = opcionesEjercicios,
+                opcionesEjercicios = opcionesEjercicios  ,
                 ejerciciosSeleccionados = editarRutinaState.ejerciciosSeleccionados,
                 onEjercicioClick = editarRutinaEvents.onEjercicioClick
             )
@@ -154,8 +155,8 @@ fun EditarRutinaContent(
             FilaSwitch(
                 titulo = "Rutina activa",
                 subtitulo = "Aparece en tu plan semanal",
-                activado = true,
-                onActivadoChange = { }
+                activado = editarRutinaState.rutinaActivada,
+                onActivadoChange = editarRutinaEvents.onActivdaChange
             )
         }
 
