@@ -16,10 +16,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Balance
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FitnessCenter
-import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -36,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
+import com.example.fitfood.ui.data.RutinasFalsas.rutinasFalsas
 import com.example.fitfood.ui.editar_rutina.components.CabeceraRutina
 import com.example.fitfood.ui.theme.AzulGanarMusculo
 import com.example.fitfood.ui.theme.NaranjaPerderPeso
@@ -47,62 +44,11 @@ import com.example.fitfood.ui.theme.VerdeMantener
  * y se la pasa a [ListaRutinasContent].
  *
  * @param modifier modificador recibido desde el AppNavHost. Todavía no se le aplica al contenido.
+ * @param onClickCardToEdit se llama al tocar una tarjeta, con el id de esa rutina.
  */
 @Composable
-fun ListaRutinasScreen(modifier: Modifier = Modifier, onClickCardToEdit: () -> Unit) {
-    val rutinasFalsas = listOf(
-        Rutina(
-            1,
-            Icons.Default.LocalFireDepartment,
-            "Quema grasa full body",
-            "Principiante",
-            "45 min",
-            "4 ejercicios",
-            "Perder peso",
-            true
-        ),
-        Rutina(
-            2,
-            Icons.Default.FitnessCenter,
-            "Torso-pierna hipertrofia",
-            "Intermedio",
-            "60 min",
-            "4 ejercicios",
-            "Ganar masa muscular",
-            true
-        ),
-        Rutina(
-            3,
-            Icons.Default.Favorite,
-            "Cardio y core",
-            "Principiante",
-            "35 min",
-            "3 ejercicios",
-            "Mejorar resistencia",
-            true
-        ),
-        Rutina(
-            4,
-            Icons.Default.Balance,
-            "Mantenimiento general",
-            "Intermedio",
-            "50 min",
-            "4 ejercicios",
-            "Mantener peso",
-            false
-        ),
-        Rutina(
-            5,
-            Icons.Default.FitnessCenter,
-            "Fuerza avanzada 5x5",
-            "Avanzado",
-            "75 min",
-            "5 ejercicios",
-            "Ganar masa muscular",
-            false
-        ),
+fun ListaRutinasScreen(modifier: Modifier = Modifier, onClickCardToEdit: (Int) -> Unit) {
 
-        )
     ListaRutinasContent(
         rutinas = rutinasFalsas,
         modifier = modifier,
@@ -114,11 +60,12 @@ fun ListaRutinasScreen(modifier: Modifier = Modifier, onClickCardToEdit: () -> U
  * Muestra la cabecera con el resumen de rutinas y, debajo, la lista.
  *
  * @param rutinas rutinas que se van a mostrar.
+ * @param onClickCardToEdit se llama al tocar una tarjeta, con el id de esa rutina.
  */
 @Composable
 fun ListaRutinasContent(
     rutinas: List<Rutina>,
-    onClickCardToEdit: () -> Unit,
+    onClickCardToEdit: (Int) -> Unit,
     modifier: Modifier
 ) {
     Column(
@@ -143,12 +90,13 @@ fun ListaRutinasContent(
  *
  * @param modifier modificador opcional.
  * @param rutinas rutinas que se van a mostrar.
+ * @param onClickCardToEdit se llama al tocar una tarjeta, con el id de esa rutina.
  */
 @Composable
 fun ListaRutinas(
     modifier: Modifier = Modifier,
     rutinas: List<Rutina>,
-    onClickCardToEdit: () -> Unit
+    onClickCardToEdit: (Int) -> Unit
 ) {
 
     LazyColumn(
@@ -168,7 +116,7 @@ fun ListaRutinas(
                 numeroEjercicio = it.numeroEjercicios,
                 objetivoDelEjercicio = it.objetivo,
                 activa = it.activa,
-                onClick = onClickCardToEdit
+                onClick = { onClickCardToEdit(it.id) }
             )
         }
     }

@@ -4,9 +4,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.fitfood.ui.editar_rutina.EditarRutinaScreen
 import com.example.fitfood.ui.home.HomeScreen
 import com.example.fitfood.ui.lista_rutinas.ListaRutinasScreen
@@ -39,11 +40,16 @@ fun AppNavHost(modifier: Modifier = Modifier, navController: NavHostController) 
         composable(Routes.LIST) {
             ListaRutinasScreen(
                 modifier = modifier,
-                onClickCardToEdit = {navController.navigate(Routes.EDIT)}
+                onClickCardToEdit = { id -> navController.navigate(Routes.editar(id)) }
             )
         }
 
-        composable(Routes.EDIT) {
+        composable(
+            route = Routes.EDIT,
+            arguments = listOf(
+                navArgument(Routes.ARGUMENTO_RUTINA_ID) { type = NavType.IntType }
+            )
+        ) {
             EditarRutinaScreen(
                 modifier = modifier,
                 viewModel = hiltViewModel()

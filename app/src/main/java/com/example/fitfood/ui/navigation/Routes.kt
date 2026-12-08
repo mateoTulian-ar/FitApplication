@@ -10,5 +10,8 @@ object Routes {
     const val HOME = "home"
     const val REGISTRO = "registro"
     const val LIST = "list"
-    const val EDIT = "edit"
+    const val ARGUMENTO_RUTINA_ID = "rutinaId"
+    const val EDIT = "edit/{$ARGUMENTO_RUTINA_ID}"
+
+    fun editar(id: Int) = "edit/$id"
 }
