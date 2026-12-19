@@ -22,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
+import com.example.fitfood.domain.model.Sexo
 
 /**
  * Fila de chips para elegir el sexo. Solo puede haber uno seleccionado, que se pinta con el
@@ -35,9 +36,9 @@ import com.example.fitfood.R
 @Composable
 fun ElegirSexo(
     modifier: Modifier = Modifier,
-    opcionesSexo: List<String>,
-    sexoSeleccionado: String,
-    onSexoChange: (String) -> Unit
+    opcionesSexo: List<Sexo>,
+    sexoSeleccionado: Sexo,
+    onSexoChange: (Sexo) -> Unit
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -48,7 +49,7 @@ fun ElegirSexo(
                 shape = RoundedCornerShape(8.dp),
                 onClick = { onSexoChange(it) },
                 selected = sexoSeleccionado == it,
-                label = { Text(it) },
+                label = { Text(textoSexo(it)) },
 
                 leadingIcon = if (sexoSeleccionado == it) {
                     {
@@ -77,16 +78,27 @@ fun ElegirSexo(
 
 
 /**
+ * Pasa el sexo a un texto legible, para no mostrar el nombre del enum (por ejemplo "HOMBRE").
+ *
+ * @param sexo opción de sexo.
+ * @return el texto que se muestra al usuario.
+ */
+fun textoSexo(sexo: Sexo): String = when (sexo) {
+    Sexo.HOMBRE -> "Hombre"
+    Sexo.MUJER -> "Mujer"
+    Sexo.OTRO -> "Otro"
+}
+
+/**
  * Preview del selector de sexo. Guarda la opción en un estado local para poder probar los clicks.
  */
 @Preview(showBackground = true)
 @Composable
 fun PreviewElegirSexo() {
-    val listaEjemplo = listOf("Hombre", "Mujer", "Otro")
-    var sexo by remember { mutableStateOf("Mujer") }
+    var sexo by remember { mutableStateOf(Sexo.MUJER) }
     ElegirSexo(
         modifier = Modifier.padding(8.dp),
-        opcionesSexo = listaEjemplo,
+        opcionesSexo = Sexo.entries,
         sexoSeleccionado = sexo,
         onSexoChange = { sexo = it }
     )

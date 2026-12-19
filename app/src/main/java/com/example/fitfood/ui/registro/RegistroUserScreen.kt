@@ -19,6 +19,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
+import com.example.fitfood.domain.error.rutina.RutinaError
+import com.example.fitfood.domain.model.Objetivo
+import com.example.fitfood.domain.model.Sexo
+import com.example.fitfood.ui.rutinas.textoObjetivo
+import com.example.fitfood.ui.base.components.AlertDialogOK
 import com.example.fitfood.ui.registro.components.BotonCrearCuenta
 import com.example.fitfood.ui.registro.components.Cabecera
 import com.example.fitfood.ui.registro.components.DatosUser
@@ -30,16 +35,16 @@ import com.example.fitfood.ui.theme.FitFoodTheme
 
 /**
  * Pantalla de registro de usuario. Conecta el ViewModel con la parte visual: arma los
- * [RegistroUserEvents] y le pasa todo a [RegistroUserContent]. Por ahora las opciones de
- * sexo y de objetivo están escritas a mano.
+ * [RegistroUserEvents] y le pasa todo a [RegistroUserContent]. Las opciones de sexo y de
+ * objetivo salen directamente de los enums [Sexo] y [Objetivo].
  *
  * @param modifier modificador recibido desde el AppNavHost.
  * @param viewModel ViewModel con el estado del formulario. Lo da Hilt desde el AppNavHost.
  */
 @Composable
 fun RegistroUserScreen(modifier: Modifier = Modifier, viewModel: RegistroUserViewModel) {
-    val listaSexo = listOf("Hombre", "Mujer", "Otro")
-    val objetivos = listOf("Perder peso", "Ganar musculatura", "Ganar peso")
+    val listaSexo = Sexo.entries
+    val objetivos = Objetivo.entries
     val registroUserEvents = RegistroUserEvents(
         onNombreChange = { viewModel.onNombreChanged(it) },
         onApellidoChange = { viewModel.onApellidoChanged(it) },
@@ -48,11 +53,13 @@ fun RegistroUserScreen(modifier: Modifier = Modifier, viewModel: RegistroUserVie
         onFechaNacimientoChange = { viewModel.onFechaChanged(it) },
         onSexoChange = { viewModel.onSexoChanged(it) },
         onObjetivoChange = { viewModel.onObjetivoChanged(it) },
-        onNotificacionesChange = { viewModel.onNotificacionesChanged(it) }
+        onNotificacionesChange = { viewModel.onNotificacionesChanged(it) },
+        onCrearCuentaClick = { viewModel.saveUser() },
+        onCerrarDialogoError = { viewModel.onDialogoErrorCerrado() }
     )
     RegistroUserContent(
         modifier = modifier,
-        registroUserState = viewModel.state,
+        registroUserState = viewModel.uiState,
         registroUserEvents = registroUserEvents,
         opcionesSexo = listaSexo,
         opcionesObjetivo = objetivos
@@ -75,8 +82,8 @@ fun RegistroUserContent(
     modifier: Modifier = Modifier,
     registroUserState: RegistroUserState,
     registroUserEvents: RegistroUserEvents,
-    opcionesSexo: List<String>,
-    opcionesObjetivo: List<String>
+    opcionesSexo: List<Sexo>,
+    opcionesObjetivo: List<Objetivo>
 ) {
     Column(
         modifier = modifier
@@ -105,10 +112,15 @@ fun RegistroUserContent(
             )
         }
 
+        // ElegirObjetivo trabaja con textos porque también lo usa editar rutina,
+        // así que aquí se pasa de enum a texto y al revés.
         ElegirObjetivo(
-            opcionesObjetivo = opcionesObjetivo,
-            objetivoSeleccionado = registroUserState.objetivoSeleccionado,
-            onObjetivoChange = registroUserEvents.onObjetivoChange
+            opcionesObjetivo = opcionesObjetivo.map { textoObjetivo(it) },
+            objetivoSeleccionado = textoObjetivo(registroUserState.objetivoSeleccionado),
+            onObjetivoChange = { texto ->
+                val objetivo = opcionesObjetivo.first { textoObjetivo(it) == texto }
+                registroUserEvents.onObjetivoChange(objetivo)
+            }
         )
         Box(modifier = Modifier.padding(horizontal = 16.dp)) {
             Notificaciones(
@@ -117,12 +129,42 @@ fun RegistroUserContent(
             )
         }
         BotonCrearCuenta(
-            onClick = { }
+            onClick = registroUserEvents.onCrearCuentaClick
         )
         TextoIniciarSesion(
             onClick = {}
         )
     }
+
+    // Si hay algún campo con error, se muestra el diálogo con todos los mensajes
+    val mensajeError = mensajeErrores(registroUserState)
+    if (mensajeError.isNotEmpty()) {
+        AlertDialogOK(
+            text = mensajeError,
+            onDismiss = registroUserEvents.onCerrarDialogoError
+        )
+    }
+}
+
+/**
+ * Junta en un solo texto (una línea por error) los mensajes de los campos que están mal.
+ * Devuelve un texto vacío si no hay errores.
+ *
+ * @param state estado actual del formulario.
+ */
+@Composable
+private fun mensajeErrores(state: RegistroUserState): String {
+    return listOf(state.nombreError, state.apellidoError, state.emailError)
+        .filter { it.isError() }
+        .map { error ->
+            when (error) {
+                RutinaError.NombreVacio -> stringResource(R.string.error_nombre_vacio)
+                RutinaError.AppelidoVacio -> stringResource(R.string.error_apellido_vacio)
+                RutinaError.EmailInvalido -> stringResource(R.string.error_email_invalido)
+                RutinaError.None -> ""
+            }
+        }
+        .joinToString("\n")
 }
 
 /**
@@ -131,11 +173,10 @@ fun RegistroUserContent(
 @Preview(showBackground = true)
 @Composable
 fun PreviewElegirSexo() {
-    val listaEjemplo = listOf("Hombre", "Mujer", "Otro")
-    var sexo by remember { mutableStateOf("Mujer") }
+    var sexo by remember { mutableStateOf(Sexo.MUJER) }
     ElegirSexo(
         modifier = Modifier.padding(8.dp),
-        opcionesSexo = listaEjemplo,
+        opcionesSexo = Sexo.entries,
         sexoSeleccionado = sexo,
         onSexoChange = { sexo = it }
     )
@@ -147,8 +188,6 @@ fun PreviewElegirSexo() {
 @Preview(name = "Registro - Claro", showBackground = true, showSystemUi = true)
 @Composable
 fun PreviewRegistroClaro() {
-    val listaEjemplo = listOf("Hombre", "Mujer", "Otro")
-    val objetivos = listOf("Perder peso", "Ganar musculatura")
 
     FitFoodTheme {
         RegistroUserContent(
@@ -166,10 +205,12 @@ fun PreviewRegistroClaro() {
                 onFechaNacimientoChange = { },
                 onSexoChange = {},
                 onObjetivoChange = { },
-                onNotificacionesChange = { }
+                onNotificacionesChange = { },
+                onCrearCuentaClick = {},
+                onCerrarDialogoError = {}
             ),
-            opcionesSexo = listaEjemplo,
-            opcionesObjetivo = objetivos
+            opcionesSexo = Sexo.entries,
+            opcionesObjetivo = Objetivo.entries
         )
     }
 }
@@ -180,8 +221,6 @@ fun PreviewRegistroClaro() {
 @Preview(name = "Registro - Oscuro", showBackground = true, showSystemUi = true)
 @Composable
 fun PreviewRegistroOscuro() {
-    val listaEjemplo = listOf("Hombre", "Mujer", "Otro")
-    val objetivos = listOf("Perder peso", "Ganar musculatura")
 
     FitFoodTheme(darkTheme = true) {
         RegistroUserContent(
@@ -190,8 +229,8 @@ fun PreviewRegistroOscuro() {
                 apellidos = "Tulian",
                 email = "mateo@mail.com",
                 password = "123456789",
-                sexoSeleccionado = "Hombre",
-                objetivoSeleccionado = "Perder peso"
+                sexoSeleccionado = Sexo.HOMBRE,
+                objetivoSeleccionado = Objetivo.PERDER_PESO
             ),
             registroUserEvents = RegistroUserEvents(
                 onNombreChange = {},
@@ -201,10 +240,12 @@ fun PreviewRegistroOscuro() {
                 onFechaNacimientoChange = {},
                 onSexoChange = {},
                 onObjetivoChange = {},
-                onNotificacionesChange = {}
+                onNotificacionesChange = {},
+                onCrearCuentaClick = {},
+                onCerrarDialogoError = {}
             ),
-            opcionesSexo = listaEjemplo,
-            opcionesObjetivo = objetivos
+            opcionesSexo = Sexo.entries,
+            opcionesObjetivo = Objetivo.entries
         )
     }
 }

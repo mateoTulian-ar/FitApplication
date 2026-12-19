@@ -40,4 +40,9 @@
     <string name="home_progreso_titulo">Mira tu progreso</string>
     <string name="home_progreso_descripcion">Gráficas de tu fuerza y tu peso semana a semana</string>
     <string name="text_iniciar_sesion">Iniciar sesión</string>
+    <string name="progress_message">Cargando...</string>
+    <string name="no_data">No hay datos</string>
+    <string name="error_nombre_vacio">El nombre no puede estar vacío</string>
+    <string name="error_apellido_vacio">Los apellidos no pueden estar vacíos</string>
+    <string name="error_email_invalido">El email no es válido</string>
 </resources>

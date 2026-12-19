@@ -1,5 +1,10 @@
 package com.example.fitfood.ui.registro
 
+import com.example.fitfood.domain.error.rutina.RutinaError
+import com.example.fitfood.domain.error.rutina.RutinaException
+import com.example.fitfood.domain.model.Objetivo
+import com.example.fitfood.domain.model.Sexo
+
 /**
  * Estado de la pantalla de registro: guarda todo lo que el usuario fue completando en el
  * formulario.
@@ -19,12 +24,20 @@ package com.example.fitfood.ui.registro
  */
 data class RegistroUserState(
     val nombre: String = "",
+    val nombreError: RutinaError = RutinaError.None,
+
     val apellidos: String = "",
+    val apellidoError: RutinaError = RutinaError.None,
+
     val email: String = "",
+    val emailError: RutinaError = RutinaError.None,
+
     val password: String = "",
     val lookPassword: Boolean = false,
     val fechaNacimiento: String = "",
-    val sexoSeleccionado: String = "",
-    val objetivoSeleccionado: String = "",
-    val notificaciones : Boolean = false
+    val sexoSeleccionado: Sexo = Sexo.OTRO,
+    val objetivoSeleccionado: Objetivo = Objetivo.GANAR_MUSCULO,
+    val notificaciones : Boolean = false,
+    val saved: Boolean = false,
+    val savedError: RutinaException? = null
 )

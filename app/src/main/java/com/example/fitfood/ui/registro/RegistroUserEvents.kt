@@ -1,5 +1,8 @@
 package com.example.fitfood.ui.registro
 
+import com.example.fitfood.domain.model.Objetivo
+import com.example.fitfood.domain.model.Sexo
+
 /**
  * Junta todos los eventos que puede disparar el usuario en la pantalla de registro.
  *
@@ -14,6 +17,8 @@ package com.example.fitfood.ui.registro
  * @property onSexoChange el usuario tocó una de las opciones de sexo.
  * @property onObjetivoChange el usuario eligió un objetivo del desplegable.
  * @property onNotificacionesChange el usuario activó o desactivó los recordatorios.
+ * @property onCrearCuentaClick el usuario pulsó "Crear cuenta".
+ * @property onCerrarDialogoError el usuario cerró el diálogo de errores.
  */
 data class RegistroUserEvents(
     val onNombreChange: (String) -> Unit,
@@ -21,7 +26,9 @@ data class RegistroUserEvents(
     val onEmailChange: (String) -> Unit,
     val onPasswordChange: (String) -> Unit,
     val onFechaNacimientoChange: (String) -> Unit,
-    val onSexoChange: (String) -> Unit,
-    val onObjetivoChange: (String) -> Unit,
-    val onNotificacionesChange: (Boolean) -> Unit
+    val onSexoChange: (Sexo) -> Unit,
+    val onObjetivoChange: (Objetivo) -> Unit,
+    val onNotificacionesChange: (Boolean) -> Unit,
+    val onCrearCuentaClick: () -> Unit,
+    val onCerrarDialogoError: () -> Unit
 )

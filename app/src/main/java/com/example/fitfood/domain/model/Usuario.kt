@@ -20,7 +20,7 @@ data class Usuario(
     val apellidos: String,
     val email: String,
     val password: String,
-    val fechaNacimiento: Long,
+    val fechaNacimiento: String,
     val sexo: Sexo,
     val objetivo: Objetivo,
     val recordatorios: Boolean

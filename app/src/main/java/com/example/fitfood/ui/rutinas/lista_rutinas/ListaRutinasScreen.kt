@@ -1,6 +1,7 @@
 package com.example.fitfood.ui.rutinas.lista_rutinas
 
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -23,6 +24,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,12 +36,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
 import com.example.fitfood.domain.model.Rutina
+import com.example.fitfood.ui.base.screen.LoadingScreen
+import com.example.fitfood.ui.base.screen.NoDataScreen
 import com.example.fitfood.ui.data.RutinasFalsas.rutinasFalsas
 import com.example.fitfood.ui.rutinas.colorSegunObjetivo
 import com.example.fitfood.ui.rutinas.editar_rutina.components.CabeceraRutina
 import com.example.fitfood.ui.rutinas.iconoSegunObjetivo
 import com.example.fitfood.ui.rutinas.textoNivel
 import com.example.fitfood.ui.rutinas.textoObjetivo
+import com.example.fitfood.ui.state.ProgressState
 import com.example.fitfood.ui.theme.FitFoodTheme
 
 /**
@@ -54,10 +61,14 @@ fun ListaRutinasScreen(
     viewModel: ListaRutinasViewModel,
     onClickCardToEdit: (Int) -> Unit
 ) {
+    LaunchedEffect(Unit) {
+        viewModel.loadRutinas()
+    }
     ListaRutinasContent(
-        rutinas = viewModel.state.rutinas,
+        rutinas = viewModel.uiState.rutinas,
         modifier = modifier,
-        onClickCardToEdit = onClickCardToEdit
+        onClickCardToEdit = onClickCardToEdit,
+        uiState = viewModel.uiState
     )
 }
 
@@ -71,20 +82,27 @@ fun ListaRutinasScreen(
 fun ListaRutinasContent(
     rutinas: List<Rutina>,
     onClickCardToEdit: (Int) -> Unit,
-    modifier: Modifier
+    modifier: Modifier,
+    uiState: ListaRutinasState
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-    ) {
-        CabeceraRutina(
-            nombreRutina = "Mis rutinas",
-            resumen = "5 rutinas 3 activas"
-        )
-        ListaRutinas(
-            rutinas = rutinas,
-            onClickCardToEdit = onClickCardToEdit
-        )
+    when {
+        uiState.progressState == ProgressState.IsLoading -> LoadingScreen()
+        uiState.noData -> NoDataScreen()
+        else -> {
+            Column(
+                modifier = modifier
+                    .fillMaxSize()
+            ) {
+                CabeceraRutina(
+                    nombreRutina = "Mis rutinas",
+                    resumen = "5 rutinas 3 activas"
+                )
+                ListaRutinas(
+                    rutinas = rutinas,
+                    onClickCardToEdit = onClickCardToEdit
+                )
+            }
+        }
     }
 }
 
@@ -236,17 +254,21 @@ fun EtiquetaEstado(activa: Boolean) {
         textAlign = TextAlign.Center
     )
 }
+
 /**
  * Preview de la lista de rutinas en modo claro, con las rutinas de prueba.
  */
+@SuppressLint("UnrememberedMutableState")
 @Preview(name = "Lista rutinas - Claro", showBackground = true, showSystemUi = true)
 @Composable
 fun PreviewListaRutinasClaro() {
     FitFoodTheme {
+        val uiState by mutableStateOf(ListaRutinasState())
         ListaRutinasContent(
             rutinas = rutinasFalsas,
             onClickCardToEdit = {},
-            modifier = Modifier
+            modifier = Modifier,
+            uiState = uiState
         )
     }
 }
@@ -254,14 +276,17 @@ fun PreviewListaRutinasClaro() {
 /**
  * Preview de la lista de rutinas en modo oscuro.
  */
+@SuppressLint("UnrememberedMutableState")
 @Preview(name = "Lista rutinas - Oscuro", showBackground = true, showSystemUi = true)
 @Composable
 fun PreviewListaRutinasOscuro() {
     FitFoodTheme(darkTheme = true) {
+        val uiState by mutableStateOf(ListaRutinasState())
         ListaRutinasContent(
             rutinas = rutinasFalsas,
             onClickCardToEdit = {},
-            modifier = Modifier
+            modifier = Modifier,
+            uiState = uiState
         )
     }
 }

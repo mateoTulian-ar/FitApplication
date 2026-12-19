@@ -116,7 +116,9 @@ fun PreviewDatosUser() {
                 onFechaNacimientoChange = {},
                 onSexoChange = {},
                 onObjetivoChange = {},
-                onNotificacionesChange = {}
+                onNotificacionesChange = {},
+                onCrearCuentaClick = {},
+                onCerrarDialogoError = {}
             )
         )
     }
