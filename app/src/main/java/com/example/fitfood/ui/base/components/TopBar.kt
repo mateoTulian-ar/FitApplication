@@ -17,7 +17,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import com.example.fitfood.R
+import com.example.fitfood.ui.theme.FitFoodTheme
 
 /**
  * Barra superior de la app. Tiene la flecha para volver y tres botones de acceso rápido:
@@ -80,6 +82,21 @@ fun IconButtonField(onNavigationScreen: () -> Unit, icono: ImageVector) {
             imageVector = icono,
             contentDescription = null,
             tint = Color.White
+        )
+    }
+}
+
+/**
+ * Preview de la barra superior con los botones sin acción.
+ */
+@Preview(showBackground = true)
+@Composable
+fun PreviewTopBar() {
+    FitFoodTheme {
+        TopBar(
+            onEditClick = {},
+            onRegistroClick = {},
+            onListClick = {}
         )
     }
 }

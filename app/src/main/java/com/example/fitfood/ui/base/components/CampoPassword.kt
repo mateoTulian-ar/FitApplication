@@ -1,6 +1,7 @@
 package com.example.fitfood.ui.base.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
@@ -13,7 +14,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
+import com.example.fitfood.ui.theme.FitFoodTheme
 
 /**
  * Campo de texto para la contraseña. Oculta los caracteres con puntos, muestra un candado a
@@ -45,4 +49,19 @@ fun CampoPassword(
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
         modifier = modifier.fillMaxWidth()
     )
+}
+
+/**
+ * Preview del campo de contraseña con un valor de ejemplo (se ve oculto con puntos).
+ */
+@Preview(showBackground = true)
+@Composable
+fun PreviewCampoPassword() {
+    FitFoodTheme {
+        CampoPassword(
+            valor = "123456789",
+            onValorChange = {},
+            modifier = Modifier.padding(16.dp)
+        )
+    }
 }

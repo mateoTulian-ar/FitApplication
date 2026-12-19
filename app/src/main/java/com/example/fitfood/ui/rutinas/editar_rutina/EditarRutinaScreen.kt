@@ -1,4 +1,4 @@
-package com.example.fitfood.ui.editar_rutina
+package com.example.fitfood.ui.rutinas.editar_rutina
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,17 +12,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
-import com.example.fitfood.ui.editar_rutina.components.BotonesEditarRutina
-import com.example.fitfood.ui.editar_rutina.components.CabeceraRutina
-import com.example.fitfood.ui.editar_rutina.components.CampoDescripcionRutina
-import com.example.fitfood.ui.editar_rutina.components.CampoNombreRutina
-import com.example.fitfood.ui.editar_rutina.components.ElegirEjercicios
-import com.example.fitfood.ui.editar_rutina.components.ElegirNivel
-import com.example.fitfood.ui.editar_rutina.components.FilaDuracionFecha
-import com.example.fitfood.ui.editar_rutina.components.FilaSwitch
 import com.example.fitfood.ui.registro.components.ElegirObjetivo
+import com.example.fitfood.ui.rutinas.editar_rutina.components.BotonesEditarRutina
+import com.example.fitfood.ui.rutinas.editar_rutina.components.CabeceraRutina
+import com.example.fitfood.ui.rutinas.editar_rutina.components.CampoDescripcionRutina
+import com.example.fitfood.ui.rutinas.editar_rutina.components.CampoNombreRutina
+import com.example.fitfood.ui.rutinas.editar_rutina.components.ElegirEjercicios
+import com.example.fitfood.ui.rutinas.editar_rutina.components.ElegirNivel
+import com.example.fitfood.ui.rutinas.editar_rutina.components.FilaDuracionFecha
+import com.example.fitfood.ui.rutinas.editar_rutina.components.FilaSwitch
+import com.example.fitfood.ui.theme.FitFoodTheme
 
 /**
  * Pantalla para editar una rutina. Define las listas de niveles, objetivos y ejercicios,
@@ -166,5 +168,59 @@ fun EditarRutinaContent(
                 onGuardarClick = { }
             )
         }
+    }
+}
+
+/**
+ * Datos de ejemplo que comparten las dos previews de editar rutina.
+ */
+private val estadoEjemplo = EditarRutinaState(
+    nombreRutina = "Quema grasa full body",
+    objetivoSeleccionado = "Perder peso",
+    nivelSeleccionado = "Principiante",
+    ejerciciosSeleccionados = listOf("Sentadilla", "Flexiones", "Cinta de correr"),
+    rutinaActivada = true
+)
+
+private val eventosEjemplo = EditarRutinaEvents(
+    onNivelChange = {},
+    onObjetivoChange = {},
+    onEjercicioClick = {},
+    onActivdaChange = {}
+)
+
+private val ejerciciosEjemplo = listOf("Sentadilla", "Flexiones", "Cinta de correr", "Dominadas")
+
+/**
+ * Preview de editar rutina en modo claro, con datos de ejemplo.
+ */
+@Preview(name = "Editar rutina - Claro", showBackground = true, showSystemUi = true)
+@Composable
+fun PreviewEditarRutinaClaro() {
+    FitFoodTheme {
+        EditarRutinaContent(
+            editarRutinaState = estadoEjemplo,
+            editarRutinaEvents = eventosEjemplo,
+            opcionesNivel = listOf("Principiante", "Intermedio", "Avanzado"),
+            opcionesObjetivo = listOf("Perder peso", "Ganar masa muscular"),
+            opcionesEjercicios = ejerciciosEjemplo
+        )
+    }
+}
+
+/**
+ * Preview de editar rutina en modo oscuro, con los mismos datos de ejemplo.
+ */
+@Preview(name = "Editar rutina - Oscuro", showBackground = true, showSystemUi = true)
+@Composable
+fun PreviewEditarRutinaOscuro() {
+    FitFoodTheme(darkTheme = true) {
+        EditarRutinaContent(
+            editarRutinaState = estadoEjemplo,
+            editarRutinaEvents = eventosEjemplo,
+            opcionesNivel = listOf("Principiante", "Intermedio", "Avanzado"),
+            opcionesObjetivo = listOf("Perder peso", "Ganar masa muscular"),
+            opcionesEjercicios = ejerciciosEjemplo
+        )
     }
 }

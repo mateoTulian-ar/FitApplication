@@ -1,4 +1,4 @@
-package com.example.fitfood.ui.editar_rutina
+package com.example.fitfood.ui.rutinas.editar_rutina
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -7,6 +7,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import com.example.fitfood.ui.data.RutinasFalsas
 import com.example.fitfood.ui.navigation.Routes
+import com.example.fitfood.ui.rutinas.textoNivel
+import com.example.fitfood.ui.rutinas.textoObjetivo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
@@ -36,8 +38,8 @@ class EditarRutinaViewModel @Inject constructor(
         RutinasFalsas.buscarPorId(rutinaId)?.let { rutina ->
             state = state.copy(
                 nombreRutina = rutina.nombre,
-                nivelSeleccionado = rutina.nivel,
-                objetivoSeleccionado = rutina.objetivo,
+                nivelSeleccionado = textoNivel(rutina.nivel),
+                objetivoSeleccionado = textoObjetivo(rutina.objetivo),
                 rutinaActivada = rutina.activa
             )
         }

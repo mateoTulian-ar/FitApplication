@@ -1,7 +1,10 @@
 package com.example.fitfood.ui.base.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -10,6 +13,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.example.fitfood.ui.theme.FitFoodTheme
 
 /**
  * Campo de texto reutilizable con un icono a la izquierda. Lo usan tanto el registro como
@@ -55,4 +61,21 @@ fun CampoTexto(
         keyboardOptions = KeyboardOptions(keyboardType = tipoTeclado),
         modifier = modifier.fillMaxWidth()
     )
+}
+
+/**
+ * Preview del campo de texto reutilizable con un icono y un valor de ejemplo.
+ */
+@Preview(showBackground = true)
+@Composable
+fun PreviewCampoTexto() {
+    FitFoodTheme {
+        CampoTexto(
+            valor = "Mateo",
+            onValorChange = {},
+            etiqueta = "Nombre",
+            icono = Icons.Default.Person,
+            modifier = Modifier.padding(16.dp)
+        )
+    }
 }

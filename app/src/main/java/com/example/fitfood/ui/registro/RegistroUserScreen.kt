@@ -173,3 +173,38 @@ fun PreviewRegistroClaro() {
         )
     }
 }
+
+/**
+ * Preview de la pantalla de registro completa en modo oscuro, con datos de ejemplo.
+ */
+@Preview(name = "Registro - Oscuro", showBackground = true, showSystemUi = true)
+@Composable
+fun PreviewRegistroOscuro() {
+    val listaEjemplo = listOf("Hombre", "Mujer", "Otro")
+    val objetivos = listOf("Perder peso", "Ganar musculatura")
+
+    FitFoodTheme(darkTheme = true) {
+        RegistroUserContent(
+            registroUserState = RegistroUserState(
+                nombre = "Mateo",
+                apellidos = "Tulian",
+                email = "mateo@mail.com",
+                password = "123456789",
+                sexoSeleccionado = "Hombre",
+                objetivoSeleccionado = "Perder peso"
+            ),
+            registroUserEvents = RegistroUserEvents(
+                onNombreChange = {},
+                onApellidoChange = {},
+                onEmailChange = {},
+                onPasswordChange = {},
+                onFechaNacimientoChange = {},
+                onSexoChange = {},
+                onObjetivoChange = {},
+                onNotificacionesChange = {}
+            ),
+            opcionesSexo = listaEjemplo,
+            opcionesObjetivo = objetivos
+        )
+    }
+}

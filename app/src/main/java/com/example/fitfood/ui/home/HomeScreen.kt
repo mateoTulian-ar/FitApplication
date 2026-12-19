@@ -31,10 +31,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
 import com.example.fitfood.ui.base.components.TopBar
 import com.example.fitfood.ui.theme.AzulGanarMusculo
+import com.example.fitfood.ui.theme.FitFoodTheme
 import com.example.fitfood.ui.theme.NaranjaPerderPeso
 import com.example.fitfood.ui.theme.RosaResistencia
 
@@ -210,6 +212,57 @@ fun FilaCaracteristica(
                 text = descripcion,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+/**
+ * Preview de la pantalla de inicio en modo claro.
+ */
+@Preview(name = "Inicio - Claro", showBackground = true, showSystemUi = true)
+@Composable
+fun PreviewHomeClaro() {
+    FitFoodTheme {
+        HomeContent(onCreateAccountClick = {})
+    }
+}
+
+/**
+ * Preview de la pantalla de inicio en modo oscuro.
+ */
+@Preview(name = "Inicio - Oscuro", showBackground = true, showSystemUi = true)
+@Composable
+fun PreviewHomeOscuro() {
+    FitFoodTheme(darkTheme = true) {
+        HomeContent(onCreateAccountClick = {})
+    }
+}
+
+/**
+ * Preview de la cabecera verde del inicio.
+ */
+@Preview(showBackground = true)
+@Composable
+fun PreviewCabeceraHome() {
+    FitFoodTheme {
+        CabeceraHome()
+    }
+}
+
+/**
+ * Preview de una fila de característica del inicio.
+ */
+@Preview(showBackground = true)
+@Composable
+fun PreviewFilaCaracteristica() {
+    FitFoodTheme {
+        Box(modifier = Modifier.padding(16.dp)) {
+            FilaCaracteristica(
+                icono = Icons.Default.EditNote,
+                colorIcono = NaranjaPerderPeso,
+                titulo = "Crea tus rutinas",
+                descripcion = "Arma rutinas a tu medida"
             )
         }
     }

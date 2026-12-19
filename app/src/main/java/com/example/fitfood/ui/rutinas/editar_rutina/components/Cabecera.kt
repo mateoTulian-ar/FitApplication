@@ -1,4 +1,4 @@
-package com.example.fitfood.ui.editar_rutina.components
+package com.example.fitfood.ui.rutinas.editar_rutina.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -18,8 +18,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
+import com.example.fitfood.ui.theme.FitFoodTheme
 
 /**
  * Cabecera con un icono de fuego a la izquierda y, al lado, el nombre de la rutina con un
@@ -74,5 +76,19 @@ fun CabeceraRutina(
                 color = MaterialTheme.colorScheme.onSecondary
             )
         }
+    }
+}
+
+/**
+ * Preview de la cabecera de rutina con un nombre y un resumen de ejemplo.
+ */
+@Preview(showBackground = true)
+@Composable
+fun PreviewCabeceraRutina() {
+    FitFoodTheme {
+        CabeceraRutina(
+            nombreRutina = "Quema grasa full body",
+            resumen = "Perder peso · 4 ejercicios · 45 min"
+        )
     }
 }

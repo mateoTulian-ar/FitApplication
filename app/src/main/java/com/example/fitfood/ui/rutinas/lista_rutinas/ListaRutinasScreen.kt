@@ -1,4 +1,4 @@
-package com.example.fitfood.ui.lista_rutinas
+package com.example.fitfood.ui.rutinas.lista_rutinas
 
 
 import androidx.compose.foundation.BorderStroke
@@ -26,31 +26,36 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
+import com.example.fitfood.domain.model.Rutina
 import com.example.fitfood.ui.data.RutinasFalsas.rutinasFalsas
-import com.example.fitfood.ui.editar_rutina.components.CabeceraRutina
-import com.example.fitfood.ui.theme.AzulGanarMusculo
-import com.example.fitfood.ui.theme.NaranjaPerderPeso
-import com.example.fitfood.ui.theme.RosaResistencia
-import com.example.fitfood.ui.theme.VerdeMantener
+import com.example.fitfood.ui.rutinas.colorSegunObjetivo
+import com.example.fitfood.ui.rutinas.editar_rutina.components.CabeceraRutina
+import com.example.fitfood.ui.rutinas.iconoSegunObjetivo
+import com.example.fitfood.ui.rutinas.textoNivel
+import com.example.fitfood.ui.rutinas.textoObjetivo
+import com.example.fitfood.ui.theme.FitFoodTheme
 
 /**
- * Pantalla con la lista de rutinas del usuario. Por ahora arma una lista de rutinas de prueba
- * y se la pasa a [ListaRutinasContent].
+ * Pantalla con la lista de rutinas del usuario. Lee las rutinas del estado del ViewModel y se
+ * las pasa a [ListaRutinasContent].
  *
- * @param modifier modificador recibido desde el AppNavHost. Todavía no se le aplica al contenido.
+ * @param modifier modificador recibido desde el AppNavHost.
+ * @param viewModel ViewModel con las rutinas. Lo da Hilt desde el AppNavHost.
  * @param onClickCardToEdit se llama al tocar una tarjeta, con el id de esa rutina.
  */
 @Composable
-fun ListaRutinasScreen(modifier: Modifier = Modifier, onClickCardToEdit: (Int) -> Unit) {
-
+fun ListaRutinasScreen(
+    modifier: Modifier = Modifier,
+    viewModel: ListaRutinasViewModel,
+    onClickCardToEdit: (Int) -> Unit
+) {
     ListaRutinasContent(
-        rutinas = rutinasFalsas,
+        rutinas = viewModel.state.rutinas,
         modifier = modifier,
         onClickCardToEdit = onClickCardToEdit
     )
@@ -108,14 +113,7 @@ fun ListaRutinas(
             rutinas
         ) {
             CardListaRutina(
-                icono = it.icono,
-                colorIcono = colorSegunObjetivo(it.objetivo),
-                nombreRutina = it.nombre,
-                nivelRutina = it.nivel,
-                duracionRutina = it.duracion,
-                numeroEjercicio = it.numeroEjercicios,
-                objetivoDelEjercicio = it.objetivo,
-                activa = it.activa,
+                rutina = it,
                 onClick = { onClickCardToEdit(it.id) }
             )
         }
@@ -129,29 +127,22 @@ fun ListaRutinas(
  * El fondo y el borde usan el mismo color del icono pero más transparente (con
  * `copy(alpha = ...)`), así cada objetivo tiene su color sin declarar tonos de más.
  *
+ * El icono y el color salen del objetivo, y el nivel y el objetivo se pasan a texto con
+ * [textoNivel] y [textoObjetivo] para no mostrar el nombre del enum.
+ *
  * @param modifier modificador opcional.
- * @param icono icono de la rutina.
- * @param colorIcono color del objetivo. Se usa en el icono, el fondo y el borde.
- * @param nombreRutina nombre de la rutina.
- * @param nivelRutina nivel de la rutina.
- * @param duracionRutina duración, por ejemplo "45 min".
- * @param numeroEjercicio cantidad de ejercicios, por ejemplo "4 ejercicios".
- * @param objetivoDelEjercicio objetivo de la rutina.
- * @param activa si la rutina está activa o no.
+ * @param rutina rutina que se muestra en la tarjeta.
+ * @param onClick acción al tocar la tarjeta.
  */
 @Composable
 fun CardListaRutina(
     modifier: Modifier = Modifier,
-    icono: ImageVector,
-    colorIcono: Color,
-    nombreRutina: String,
-    nivelRutina: String,
-    duracionRutina: String,
-    numeroEjercicio: String,
-    objetivoDelEjercicio: String,
-    activa: Boolean,
+    rutina: Rutina,
     onClick: () -> Unit
 ) {
+    // Color del objetivo. Se usa en el icono, el fondo y el borde.
+    val colorIcono = colorSegunObjetivo(rutina.objetivo)
+
     Card( // componente general
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
@@ -179,7 +170,7 @@ fun CardListaRutina(
 
             ) {
                 Icon(
-                    imageVector = icono,
+                    imageVector = iconoSegunObjetivo(rutina.objetivo),
                     contentDescription = stringResource(R.string.icono_representa_tipo_ejercicio),
                     tint = MaterialTheme.colorScheme.onSecondary,
                     modifier = Modifier.size(32.dp)
@@ -191,7 +182,7 @@ fun CardListaRutina(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = nombreRutina,
+                    text = rutina.nombre,
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -206,19 +197,19 @@ fun CardListaRutina(
                     )
 
                     Text(
-                        text = "$nivelRutina · $duracionRutina",
+                        text = "${textoNivel(rutina.nivel)} · ${rutina.duracionMinutos} min",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary
                     )
                 }
                 Text(
-                    text = "$numeroEjercicio · $objetivoDelEjercicio",
+                    text = "${rutina.ejercicios.size} ejercicios · ${textoObjetivo(rutina.objetivo)}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary
                 )
             }
 
-            EtiquetaEstado(activa = activa)
+            EtiquetaEstado(activa = rutina.activa)
         }
     }
 }
@@ -245,19 +236,64 @@ fun EtiquetaEstado(activa: Boolean) {
         textAlign = TextAlign.Center
     )
 }
+/**
+ * Preview de la lista de rutinas en modo claro, con las rutinas de prueba.
+ */
+@Preview(name = "Lista rutinas - Claro", showBackground = true, showSystemUi = true)
+@Composable
+fun PreviewListaRutinasClaro() {
+    FitFoodTheme {
+        ListaRutinasContent(
+            rutinas = rutinasFalsas,
+            onClickCardToEdit = {},
+            modifier = Modifier
+        )
+    }
+}
 
 /**
- * Devuelve el color de cada objetivo, para que el icono y la tarjeta no sean siempre del mismo
- * color. Si el objetivo no coincide con ninguno, usa el verde de mantener peso.
- *
- * @param objetivo texto del objetivo de la rutina.
- * @return el color que le corresponde.
+ * Preview de la lista de rutinas en modo oscuro.
  */
-fun colorSegunObjetivo(objetivo: String): Color {
-    return when (objetivo) {
-        "Perder peso" -> NaranjaPerderPeso
-        "Ganar masa muscular" -> AzulGanarMusculo
-        "Mejorar resistencia" -> RosaResistencia
-        else -> VerdeMantener
+@Preview(name = "Lista rutinas - Oscuro", showBackground = true, showSystemUi = true)
+@Composable
+fun PreviewListaRutinasOscuro() {
+    FitFoodTheme(darkTheme = true) {
+        ListaRutinasContent(
+            rutinas = rutinasFalsas,
+            onClickCardToEdit = {},
+            modifier = Modifier
+        )
+    }
+}
+
+/**
+ * Preview de una sola tarjeta de rutina.
+ */
+@Preview(showBackground = true)
+@Composable
+fun PreviewCardListaRutina() {
+    FitFoodTheme {
+        CardListaRutina(
+            modifier = Modifier.padding(16.dp),
+            rutina = rutinasFalsas.first(),
+            onClick = {}
+        )
+    }
+}
+
+/**
+ * Preview de la etiqueta de estado en sus dos variantes: activa e inactiva.
+ */
+@Preview(showBackground = true)
+@Composable
+fun PreviewEtiquetaEstado() {
+    FitFoodTheme {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            EtiquetaEstado(activa = true)
+            EtiquetaEstado(activa = false)
+        }
     }
 }

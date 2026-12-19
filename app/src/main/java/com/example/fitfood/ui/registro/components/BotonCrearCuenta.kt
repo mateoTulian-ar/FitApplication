@@ -9,8 +9,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
+import com.example.fitfood.ui.theme.FitFoodTheme
 
 
 /**
@@ -34,5 +36,16 @@ fun BotonCrearCuenta(
             .height(52.dp)
     ) {
         Text(text = stringResource(R.string.text_crear_cuenta), style = MaterialTheme.typography.titleMedium)
+    }
+}
+
+/**
+ * Preview del botón de crear cuenta.
+ */
+@Preview(showBackground = true)
+@Composable
+fun PreviewBotonCrearCuenta() {
+    FitFoodTheme {
+        BotonCrearCuenta(onClick = {})
     }
 }

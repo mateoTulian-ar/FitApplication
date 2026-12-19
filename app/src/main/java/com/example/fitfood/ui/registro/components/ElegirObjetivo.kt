@@ -20,8 +20,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
+import com.example.fitfood.ui.theme.FitFoodTheme
 
 /**
  * Desplegable para elegir el objetivo. El campo es de solo lectura: al tocarlo se abre el
@@ -79,5 +81,20 @@ fun ElegirObjetivo(
                 )
             }
         }
+    }
+}
+
+/**
+ * Preview del desplegable de objetivo con una opción ya elegida.
+ */
+@Preview(showBackground = true)
+@Composable
+fun PreviewElegirObjetivo() {
+    FitFoodTheme {
+        ElegirObjetivo(
+            opcionesObjetivo = listOf("Perder peso", "Ganar musculatura", "Ganar peso"),
+            objetivoSeleccionado = "Perder peso",
+            onObjetivoChange = {}
+        )
     }
 }

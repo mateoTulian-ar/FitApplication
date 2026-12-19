@@ -15,8 +15,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
+import com.example.fitfood.ui.theme.FitFoodTheme
 
 /**
  * Recuadro con un switch para activar los recordatorios de entrenamientos y comidas.
@@ -65,6 +67,21 @@ fun Notificaciones(
         Switch(
             checked = activado,
             onCheckedChange = { onActivadoChange(it) }
+        )
+    }
+}
+
+/**
+ * Preview del recuadro de notificaciones con el switch prendido.
+ */
+@Preview(showBackground = true)
+@Composable
+fun PreviewNotificaciones() {
+    FitFoodTheme {
+        Notificaciones(
+            modifier = Modifier.padding(16.dp),
+            activado = true,
+            onActivadoChange = {}
         )
     }
 }

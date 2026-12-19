@@ -1,9 +1,11 @@
-package com.example.fitfood.ui.editar_rutina.components
+package com.example.fitfood.ui.rutinas.editar_rutina.components
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
 import com.example.fitfood.ui.base.components.CampoTexto
+import com.example.fitfood.ui.theme.FitFoodTheme
 
 
 /**
@@ -27,4 +29,18 @@ fun CampoDescripcionRutina(
         unaLineaSolo = false,
         minimoDeLineas = 3
     )
+}
+
+/**
+ * Preview del campo de descripción de la rutina.
+ */
+@Preview(showBackground = true)
+@Composable
+fun PreviewCampoDescripcionRutina() {
+    FitFoodTheme {
+        CampoDescripcionRutina(
+            descripcion = "Circuito de cuerpo completo con cardio final.",
+            onDescripcionChange = {}
+        )
+    }
 }

@@ -1,4 +1,4 @@
-package com.example.fitfood.ui.editar_rutina
+package com.example.fitfood.ui.rutinas.editar_rutina
 
 /**
  * Eventos que puede disparar el usuario en la pantalla de editar rutina.

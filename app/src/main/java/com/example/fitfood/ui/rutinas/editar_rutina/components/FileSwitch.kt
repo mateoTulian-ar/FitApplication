@@ -1,4 +1,4 @@
-package com.example.fitfood.ui.editar_rutina.components
+package com.example.fitfood.ui.rutinas.editar_rutina.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -16,7 +16,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.fitfood.ui.theme.FitFoodTheme
 
 /**
  * Recuadro con un icono, un título, un subtítulo y un switch a la derecha. En editar rutina
@@ -63,6 +65,23 @@ fun FilaSwitch(
         Switch(
             checked = activado,
             onCheckedChange = { onActivadoChange(it) }
+        )
+    }
+}
+
+/**
+ * Preview del recuadro con switch, usado para marcar la rutina como activa.
+ */
+@Preview(showBackground = true)
+@Composable
+fun PreviewFilaSwitch() {
+    FitFoodTheme {
+        FilaSwitch(
+            modifier = Modifier.padding(16.dp),
+            titulo = "Rutina activa",
+            subtitulo = "Aparece en tu plan semanal",
+            activado = true,
+            onActivadoChange = {}
         )
     }
 }

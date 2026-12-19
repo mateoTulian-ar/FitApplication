@@ -8,9 +8,9 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
-import com.example.fitfood.ui.editar_rutina.EditarRutinaScreen
+import com.example.fitfood.ui.rutinas.editar_rutina.EditarRutinaScreen
 import com.example.fitfood.ui.home.HomeScreen
-import com.example.fitfood.ui.lista_rutinas.ListaRutinasScreen
+import com.example.fitfood.ui.rutinas.lista_rutinas.ListaRutinasScreen
 import com.example.fitfood.ui.registro.RegistroUserScreen
 
 /**
@@ -40,6 +40,7 @@ fun AppNavHost(modifier: Modifier = Modifier, navController: NavHostController) 
         composable(Routes.LIST) {
             ListaRutinasScreen(
                 modifier = modifier,
+                viewModel = hiltViewModel(),
                 onClickCardToEdit = { id -> navController.navigate(Routes.editar(id)) }
             )
         }

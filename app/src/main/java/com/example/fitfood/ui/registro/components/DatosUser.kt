@@ -13,13 +13,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.fitfood.R
 import com.example.fitfood.ui.base.components.CampoFecha
 import com.example.fitfood.ui.base.components.CampoPassword
 import com.example.fitfood.ui.base.components.CampoTexto
 import com.example.fitfood.ui.registro.RegistroUserEvents
 import com.example.fitfood.ui.registro.RegistroUserState
-import com.example.fitfood.R
+import com.example.fitfood.ui.theme.FitFoodTheme
 
 /**
  * Bloque con los campos de datos personales: nombre, apellidos, email, contraseña y fecha de
@@ -87,6 +89,35 @@ fun DatosUser(
             onFechaSeleccionada = registroUserEvents.onFechaNacimientoChange,
             etiqueta = stringResource(R.string.etiqueta_fecha_nacimiento),
             modifier = Modifier
+        )
+    }
+}
+
+/**
+ * Preview del bloque de datos personales con valores de ejemplo.
+ */
+@Preview(showBackground = true)
+@Composable
+fun PreviewDatosUser() {
+    FitFoodTheme {
+        DatosUser(
+            registroUserState = RegistroUserState(
+                nombre = "Mateo",
+                apellidos = "Tulian",
+                email = "mateo@mail.com",
+                password = "123456789",
+                fechaNacimiento = "15/03/2000"
+            ),
+            registroUserEvents = RegistroUserEvents(
+                onNombreChange = {},
+                onApellidoChange = {},
+                onEmailChange = {},
+                onPasswordChange = {},
+                onFechaNacimientoChange = {},
+                onSexoChange = {},
+                onObjetivoChange = {},
+                onNotificacionesChange = {}
+            )
         )
     }
 }

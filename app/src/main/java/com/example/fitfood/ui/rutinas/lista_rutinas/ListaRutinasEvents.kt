@@ -1,4 +1,4 @@
-package com.example.fitfood.ui.lista_rutinas
+package com.example.fitfood.ui.rutinas.lista_rutinas
 
 /**
  * Eventos de la pantalla de lista de rutinas.
