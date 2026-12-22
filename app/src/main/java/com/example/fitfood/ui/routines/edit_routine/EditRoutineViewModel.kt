@@ -38,8 +38,12 @@ class EditRoutineViewModel @Inject constructor(
         FalseRoutines.findById(routineId)?.let { routine ->
             state = state.copy(
                 routineName = routine.name,
+                descriptionRoutine = routine.description,
                 selectedLevel = levelText(routine.level),
                 selectedObjetive = objetiveText(routine.objetive),
+                startDate = routine.startDate,
+                durationRoutine = routine.durationMinutes.toString(),
+                selectedExercises = routine.exercises.map { it.name },
                 activeRoutine = routine.active
             )
         }
@@ -69,5 +73,18 @@ class EditRoutineViewModel @Inject constructor(
 
     fun onExercisesSelected(newExercises: List<String>) {
         state = state.copy(selectedExercises = newExercises)
+    }
+
+    fun onNameChanged(newName: String) {
+        state = state.copy(routineName = newName)
+    }
+    fun onDateChanged(newDate: String) {
+        state = state.copy(startDate = newDate)
+    }
+    fun onDurationChanged(newDuration: String) {
+        state = state.copy(durationRoutine = newDuration)
+    }
+    fun onDescriptionChanged(newDescription: String) {
+        state = state.copy(descriptionRoutine = newDescription)
     }
 }

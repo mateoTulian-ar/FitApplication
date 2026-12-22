@@ -51,19 +51,28 @@ fun EditRoutineScreen(modifier: Modifier = Modifier, viewModel: EditRoutineViewM
         "Plancha abdominal"
     )
 
-    val editRoutineEvents = EditRoutineEvents(
-        onLevelChange = { viewModel.onLevelChanged(it) },
-        onObjetiveChange = { viewModel.onObjetiveChanged(it) },
-        onExerciseChange = {viewModel.onExercisesSelected(exercisesOptions)},
-        onActiveChange = viewModel::onActiveRoutineChanged
+    val uiActions = EditRoutineActions(
+        onCancelClick = {},
+        onSaveClick = {}
+    )
+    val uiEvents = EditRoutineEvents(
+        onLevelChange = viewModel::onLevelChanged,
+        onObjetiveChange = viewModel::onObjetiveChanged,
+        onExerciseChange = { viewModel.onExercisesSelected(exercisesOptions) },
+        onActiveChange = viewModel::onActiveRoutineChanged,
+        onNameChange = viewModel::onNameChanged,
+        onDateChange = viewModel::onDateChanged,
+        onDurationChange = viewModel::onDurationChanged,
+        onDescriptionChange = viewModel::onDescriptionChanged
     )
     EditRoutineContent(
         modifier = modifier,
         levelOptions = levelTraining,
-        editRoutineState = viewModel.state,
-        editRoutineEvents = editRoutineEvents,
+        uiState = viewModel.state,
+        uiEvents = uiEvents,
         objetiveOptions = objetivesOptions,
-        exercisesOptions = exercisesOptions
+        exercisesOptions = exercisesOptions,
+        uiActions = uiActions
     )
 }
 
@@ -73,8 +82,8 @@ fun EditRoutineScreen(modifier: Modifier = Modifier, viewModel: EditRoutineViewM
  * todavía tienen valores de prueba y no están conectados al ViewModel.
  *
  * @param modifier modificador de la columna principal.
- * @param editRoutineState estado actual de la rutina.
- * @param editRoutineEvents funciones que se llaman cuando el user cambia algo.
+ * @param uiState estado actual de la rutina.
+ * @param uiEvents funciones que se llaman cuando el user cambia algo.
  * @param levelOptions niveles que se muestran como chips.
  * @param objetiveOptions opciones del desplegable de objetivo.
  * @param exercisesOptions ejercicios disponibles para agregar a la rutina.
@@ -82,8 +91,9 @@ fun EditRoutineScreen(modifier: Modifier = Modifier, viewModel: EditRoutineViewM
 @Composable
 fun EditRoutineContent(
     modifier: Modifier = Modifier,
-    editRoutineState: EditRoutineState,
-    editRoutineEvents: EditRoutineEvents,
+    uiState: EditRoutineState,
+    uiEvents: EditRoutineEvents,
+    uiActions: EditRoutineActions,
     levelOptions: List<String>,
     objetiveOptions: List<String>,
     exercisesOptions: List<String>
@@ -96,8 +106,8 @@ fun EditRoutineContent(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         RoutineHeader(
-            routineName = "Quema grasa full body",
-            summary = "Perder peso · 4 ejercicios · 45 min"
+            routineName = uiState.routineName,
+            summary = routineSummary(uiState)
         )
 
         Column(
@@ -105,19 +115,19 @@ fun EditRoutineContent(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             RoutineNameField(
-                name = editRoutineState.routineName,
-                onNameChange = { }
+                name = uiState.routineName,
+                onNameChange = uiEvents.onNameChange
             )
             RoutineDescriptionField(
-                description = "Circuito de cuerpo completo con cardio final.",
-                onDescriptionChange = { }
+                description = uiState.descriptionRoutine,//..."Circuito de cuerpo completo con cardio final.",
+                onDescriptionChange = uiEvents.onDescriptionChange
             )
 
             DurationDateRow(
-                duration = "45",
-                onDurationChange = { },
-                startDate = "02/09/2026",
-                onStartDateChange = { }
+                duration = uiState.durationRoutine,
+                onDurationChange = uiEvents.onDurationChange,
+                startDate = uiState.startDate,
+                onStartDateChange = uiEvents.onDateChange
             )
         }
 
@@ -132,24 +142,24 @@ fun EditRoutineContent(
             )
             SelectLevel(
                 levelOptions = levelOptions,
-                selectedLevel = editRoutineState.selectedLevel,
-                onLevelChange = editRoutineEvents.onLevelChange
+                selectedLevel = uiState.selectedLevel,
+                onLevelChange = uiEvents.onLevelChange
             )
         }
 
         SelectObjetive(
             objetiveOptions = objetiveOptions,
-            selectedObjetive = editRoutineState.selectedObjetive,
-            onObjetiveChange = editRoutineEvents.onObjetiveChange
+            selectedObjetive = uiState.selectedObjetive,
+            onObjetiveChange = uiEvents.onObjetiveChange
         )
 
         Column(
             modifier = Modifier.padding(horizontal = 16.dp)
         ) {
             SelectExercises(
-                exerciseOptions = exercisesOptions  ,
-                selectedExercises = editRoutineState.selectedExercises,
-                onExerciseClick = editRoutineEvents.onExerciseChange
+                exerciseOptions = exercisesOptions,
+                selectedExercises = uiState.selectedExercises,
+                onExerciseClick = uiEvents.onExerciseChange
             )
         }
 
@@ -157,19 +167,32 @@ fun EditRoutineContent(
             SwitchRow(
                 title = "Rutina activa",
                 subtitle = "Aparece en tu plan semanal",
-                active = editRoutineState.activeRoutine,
-                onActiveChange = editRoutineEvents.onActiveChange
+                active = uiState.activeRoutine,
+                onActiveChange = uiEvents.onActiveChange
             )
         }
 
         Box(modifier = Modifier.padding(horizontal = 16.dp)) {
             EditRoutineButtons(
-                onCancelClick = { },
-                onSaveClick = { }
+                onCancelClick = uiActions.onCancelClick,
+                onSaveClick = uiActions.onSaveClick
             )
         }
     }
 }
+
+/**
+ * Arma el resumen de la cabecera, por ejemplo "Perder peso · 4 ejercicios · 45 min". Se
+ * calcula a partir del estado, así que se actualiza solo cuando cambia el objetivo, los
+ * ejercicios o la duración.
+ *
+ * @param state estado actual de la rutina.
+ * @return el texto que se muestra debajo del nombre de la rutina.
+ */
+fun routineSummary(state: EditRoutineState): String =
+    "${state.selectedObjetive} · ${state.selectedExercises.size} ejercicios · ${state.durationRoutine} min"
+
+// -------------------------------------------------------------------------------------------------------------
 
 /**
  * Datos de ejemplo que comparten las dos previews de editar rutina.
@@ -179,14 +202,26 @@ private val sampleState = EditRoutineState(
     selectedObjetive = "Perder peso",
     selectedLevel = "Principiante",
     selectedExercises = listOf("Sentadilla", "Flexiones", "Cinta de correr"),
-    activeRoutine = true
+    activeRoutine = true,
+    descriptionRoutine = "",
+    startDate = "",
+    durationRoutine = "45"
 )
 
 private val sampleEvents = EditRoutineEvents(
     onLevelChange = {},
     onObjetiveChange = {},
     onExerciseChange = {},
-    onActiveChange = {}
+    onActiveChange = {},
+    onNameChange = {},
+    onDateChange = {},
+    onDurationChange = {},
+    onDescriptionChange = {}
+)
+
+private val sampleActions = EditRoutineActions(
+    onCancelClick = {},
+    onSaveClick = {}
 )
 
 private val sampleExercises = listOf("Sentadilla", "Flexiones", "Cinta de correr", "Dominadas")
@@ -199,11 +234,12 @@ private val sampleExercises = listOf("Sentadilla", "Flexiones", "Cinta de correr
 fun PreviewEditRoutineLight() {
     FitFoodTheme {
         EditRoutineContent(
-            editRoutineState = sampleState,
-            editRoutineEvents = sampleEvents,
+            uiState = sampleState,
+            uiEvents = sampleEvents,
+            uiActions = sampleActions,
             levelOptions = listOf("Principiante", "Intermedio", "Avanzado"),
             objetiveOptions = listOf("Perder peso", "Ganar masa muscular"),
-            exercisesOptions = sampleExercises
+            exercisesOptions = sampleExercises,
         )
     }
 }
@@ -216,11 +252,12 @@ fun PreviewEditRoutineLight() {
 fun PreviewEditRoutineDark() {
     FitFoodTheme(darkTheme = true) {
         EditRoutineContent(
-            editRoutineState = sampleState,
-            editRoutineEvents = sampleEvents,
+            uiState = sampleState,
+            uiEvents = sampleEvents,
+            uiActions = sampleActions,
             levelOptions = listOf("Principiante", "Intermedio", "Avanzado"),
             objetiveOptions = listOf("Perder peso", "Ganar masa muscular"),
-            exercisesOptions = sampleExercises
+            exercisesOptions = sampleExercises,
         )
     }
 }

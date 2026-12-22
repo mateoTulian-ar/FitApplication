@@ -10,8 +10,11 @@ package com.example.fitfood.ui.routines.edit_routine
  */
 data class EditRoutineState(
     val routineName: String = "",
+    val descriptionRoutine: String = "",
     val selectedObjetive: String = "",
     val selectedLevel: String = "",
+    val startDate: String = "",
+    val durationRoutine: String = "",
     val selectedExercises: List<String> = emptyList(),
     val activeRoutine: Boolean = false
 )
