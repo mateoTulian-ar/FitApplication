@@ -71,7 +71,17 @@ class EditRoutineViewModel @Inject constructor(
         state = state.copy(activeRoutine = active)
     }
 
-    fun onExercisesSelected(newExercises: List<String>) {
+    /**
+     * Marca o desmarca un ejercicio: si ya estaba elegido lo quita y, si no, lo agrega.
+     *
+     * @param exercise ejercicio que tocó el user.
+     */
+    fun onExerciseClick(exercise: String) {
+        val newExercises = if (exercise in state.selectedExercises) {
+            state.selectedExercises - exercise
+        } else {
+            state.selectedExercises + exercise
+        }
         state = state.copy(selectedExercises = newExercises)
     }
 

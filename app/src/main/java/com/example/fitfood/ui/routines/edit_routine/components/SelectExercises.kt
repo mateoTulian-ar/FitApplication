@@ -62,7 +62,7 @@ fun SelectExercises(
                     selected = selectedExercises.contains(it),
                     onClick = { onExerciseClick(it) },
                     label = { Text(it) },
-                    leadingIcon = if (exerciseOptions.contains(it)) {
+                    leadingIcon = if (selectedExercises.contains(it)) {
                         { Icon(imageVector = Icons.Default.Done, contentDescription = null) }
                     } else null,
                     colors = FilterChipDefaults.filterChipColors(
