@@ -8,10 +8,10 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
-import com.example.fitfood.ui.rutinas.editar_rutina.EditarRutinaScreen
+import com.example.fitfood.ui.routines.edit_routine.EditRoutineScreen
 import com.example.fitfood.ui.home.HomeScreen
-import com.example.fitfood.ui.rutinas.lista_rutinas.ListaRutinasScreen
-import com.example.fitfood.ui.registro.RegistroUserScreen
+import com.example.fitfood.ui.routines.list_routines.ListRoutinesScreen
+import com.example.fitfood.ui.user.register.RegisterUserScreen
 
 /**
  * Define el grafo de navegación: qué pantalla se muestra para cada ruta de [Routes].
@@ -34,31 +34,31 @@ fun AppNavHost(modifier: Modifier = Modifier, navController: NavHostController) 
         composable(Routes.HOME) {
             HomeScreen(
                 modifier = modifier,
-                onCreateAccountClick = { navController.navigate(Routes.REGISTRO) }
+                onCreateAccountClick = { navController.navigate(Routes.REGISTER) }
             )
         }
         composable(Routes.LIST) {
-            ListaRutinasScreen(
+            ListRoutinesScreen(
                 modifier = modifier,
                 viewModel = hiltViewModel(),
-                onClickCardToEdit = { id -> navController.navigate(Routes.editar(id)) }
+                onClickCardToEdit = { id -> navController.navigate(Routes.edit(id)) }
             )
         }
 
         composable(
             route = Routes.EDIT,
             arguments = listOf(
-                navArgument(Routes.ARGUMENTO_RUTINA_ID) { type = NavType.IntType }
+                navArgument(Routes.ROUTINE_ID_ARG) { type = NavType.IntType }
             )
         ) {
-            EditarRutinaScreen(
+            EditRoutineScreen(
                 modifier = modifier,
                 viewModel = hiltViewModel()
             )
         }
 
-        composable(Routes.REGISTRO) {
-            RegistroUserScreen(
+        composable(Routes.REGISTER) {
+            RegisterUserScreen(
                 modifier = modifier,
                 viewModel = hiltViewModel()
             )

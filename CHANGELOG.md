@@ -15,7 +15,7 @@ Tipos de cambio: **Añadido** · **Cambiado** · **Corregido** · **Eliminado**.
 
 Versión centrada en convertir la app en una arquitectura por capas real: los datos llegan de
 repositorios inyectados con Hilt, la UI reacciona a estados de carga y el registro valida los datos
-del usuario.
+del user.
 
 ### Añadido
 
@@ -42,7 +42,7 @@ del usuario.
 
 ### Cambiado
 
-- **Migración a enums de dominio en el registro.** El sexo y el objetivo del usuario pasan de `String`
+- **Migración a enums de dominio en el registro.** El sexo y el objetivo del user pasan de `String`
   a los enums `Sexo` y `Objetivo`. Las opciones se generan con `Sexo.entries` y `Objetivo.entries`,
   así que la UI no puede desincronizarse del modelo. Se añadió `textoSexo()` para mostrar textos
   legibles.
@@ -116,7 +116,7 @@ del usuario.
 ### Añadido
 
 - Versión inicial del proyecto con Jetpack Compose y Material 3.
-- Pantallas de **registro de usuario**, **lista de rutinas** y **editar rutina**.
+- Pantallas de **registro de user**, **lista de rutinas** y **editar rutina**.
 - Configuración de **Hilt** (`@HiltAndroidApp`) y de **Navigation Compose** con `TopBar` común.
 - Componentes reutilizables: `CampoTexto`, `CampoPassword`, `CampoFecha` y `TopBar`.
 - Tema claro y oscuro.

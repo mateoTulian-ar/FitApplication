@@ -8,10 +8,10 @@ package com.example.fitfood.ui.navigation
  */
 object Routes {
     const val HOME = "home"
-    const val REGISTRO = "registro"
+    const val REGISTER = "register"
     const val LIST = "list"
-    const val ARGUMENTO_RUTINA_ID = "rutinaId"
-    const val EDIT = "edit/{$ARGUMENTO_RUTINA_ID}"
+    const val ROUTINE_ID_ARG = "routineId"
+    const val EDIT = "edit/{$ROUTINE_ID_ARG}"
 
-    fun editar(id: Int) = "edit/$id"
+    fun edit(id: Int) = "edit/$id"
 }

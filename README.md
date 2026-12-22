@@ -30,7 +30,7 @@
 ## Descripción
 
 **FitFood** es una aplicación nativa para Android, escrita íntegramente en **Kotlin** con **Jetpack Compose**.
-Permite al usuario darse de alta, consultar sus rutinas de entrenamiento y editarlas (nivel, objetivo,
+Permite al user darse de alta, consultar sus rutinas de entrenamiento y editarlas (nivel, objetivo,
 duración, ejercicios…).
 
 El proyecto sigue una **arquitectura por capas** (UI · dominio · infraestructura) con el patrón **MVVM**
@@ -43,7 +43,7 @@ los ViewModels.
 | Módulo | Qué hace |
 |---|---|
 | **Inicio** | Pantalla de bienvenida con las funciones principales y acceso al registro. |
-| **Registro de usuario** | Formulario con nombre, apellidos, email, contraseña, fecha de nacimiento, sexo, objetivo y recordatorios. **Valida los campos** y muestra los errores en un diálogo. |
+| **Registro de user** | Formulario con nombre, apellidos, email, contraseña, fecha de nacimiento, sexo, objetivo y recordatorios. **Valida los campos** y muestra los errores en un diálogo. |
 | **Lista de rutinas** | Carga asíncrona de las rutinas desde el repositorio, con pantalla de **carga** y de **sin datos**. Cada tarjeta tiene un color e icono según su objetivo. |
 | **Editar rutina** | Navegación con argumento (`id` de la rutina) a un formulario con nombre, descripción, minutos, fecha, nivel, objetivo, ejercicios y estado activo/inactivo. |
 | **Tema** | Modo claro y oscuro con Material 3. |
@@ -106,7 +106,7 @@ que es Kotlin puro y no conoce Android:
 
 1. La *Screen* recibe el ViewModel de Hilt (`hiltViewModel()`) y construye un objeto `Events` con sus funciones.
 2. El *Content* solo recibe `State` y `Events`, así que se puede previsualizar con `@Preview` sin ViewModel.
-3. Cuando el usuario actúa, se dispara un evento → el ViewModel actualiza el `State` con `copy()` → Compose vuelve a dibujar la pantalla.
+3. Cuando el user actúa, se dispara un evento → el ViewModel actualiza el `State` con `copy()` → Compose vuelve a dibujar la pantalla.
 4. Los repositorios devuelven un `BaseResult` (`Success` / `Error`), de modo que el ViewModel no necesita `try/catch`.
 
 ## Estructura del proyecto
@@ -129,7 +129,7 @@ app/src/main/java/com/example/fitfood/
     ├── base/                  # Componentes reutilizables y pantallas Loading / NoData
     ├── home/                  # Pantalla de inicio
     ├── navigation/            # AppNavHost y Routes
-    ├── registro/              # Registro de usuario (Screen, State, Events, ViewModel, components/)
+    ├── registro/              # Registro de user (Screen, State, Events, ViewModel, components/)
     ├── rutinas/               # Lista y edición de rutinas
     ├── state/ProgressState.kt # Estado de carga
     └── theme/                 # Colores, tipografía y tema Material 3

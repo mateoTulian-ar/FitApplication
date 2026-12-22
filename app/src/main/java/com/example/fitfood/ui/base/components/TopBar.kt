@@ -27,7 +27,7 @@ import com.example.fitfood.ui.theme.FitFoodTheme
  *
  * @param onBackClick acción de la flecha de volver.
  * @param onEditClick acción del botón de editar (lápiz).
- * @param onRegistroClick acción del botón de registro (+).
+ * @param onRegisterClick acción del botón de registro (+).
  * @param onListClick acción del botón de la lista de rutinas.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -35,7 +35,7 @@ import com.example.fitfood.ui.theme.FitFoodTheme
 fun TopBar(
     onBackClick: () -> Unit = {},
     onEditClick: () -> Unit,
-    onRegistroClick: () -> Unit,
+    onRegisterClick: () -> Unit,
     onListClick: () -> Unit
 ) {
     TopAppBar(
@@ -59,12 +59,12 @@ fun TopBar(
             navigationIconContentColor = MaterialTheme.colorScheme.onSecondary
         ),
         actions = {
-            IconButtonField(icono = Icons.Default.Edit, onNavigationScreen = onEditClick)
+            IconButtonField(icon = Icons.Default.Edit, onNavigationScreen = onEditClick)
             IconButtonField(
-                icono = Icons.Default.FormatListNumbered,
+                icon = Icons.Default.FormatListNumbered,
                 onNavigationScreen = onListClick
             )
-            IconButtonField(icono = Icons.Default.Add, onNavigationScreen = onRegistroClick)
+            IconButtonField(icon = Icons.Default.Add, onNavigationScreen = onRegisterClick)
         }
     )
 }
@@ -73,13 +73,13 @@ fun TopBar(
  * Botón con icono que se usa dentro de la [TopBar] para ir a otra pantalla.
  *
  * @param onNavigationScreen acción que se ejecuta al tocar el botón.
- * @param icono icono que se muestra.
+ * @param icon icono que se muestra.
  */
 @Composable
-fun IconButtonField(onNavigationScreen: () -> Unit, icono: ImageVector) {
+fun IconButtonField(onNavigationScreen: () -> Unit, icon: ImageVector) {
     IconButton(onClick = onNavigationScreen) {
         Icon(
-            imageVector = icono,
+            imageVector = icon,
             contentDescription = null,
             tint = Color.White
         )
@@ -95,7 +95,7 @@ fun PreviewTopBar() {
     FitFoodTheme {
         TopBar(
             onEditClick = {},
-            onRegistroClick = {},
+            onRegisterClick = {},
             onListClick = {}
         )
     }

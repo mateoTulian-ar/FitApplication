@@ -67,29 +67,29 @@ fun HomeContent(modifier: Modifier = Modifier, onCreateAccountClick: () -> Unit)
         modifier = modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
-        CabeceraHome()
+        HomeHeader()
 
         Column(
             modifier = Modifier.padding(horizontal = 24.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            FilaCaracteristica(
-                icono = Icons.Default.EditNote,
-                colorIcono = NaranjaPerderPeso,
-                titulo = stringResource(R.string.home_crear_rutinas_titulo),
-                descripcion = stringResource(R.string.home_crear_rutinas_descripcion)
+            FeatureRow(
+                icon = Icons.Default.EditNote,
+                iconColor = NaranjaPerderPeso,
+                title = stringResource(R.string.home_crear_rutinas_titulo),
+                description = stringResource(R.string.home_crear_rutinas_descripcion)
             )
-            FilaCaracteristica(
-                icono = Icons.Default.FitnessCenter,
-                colorIcono = AzulGanarMusculo,
-                titulo = stringResource(R.string.home_registrar_serie_titulo),
-                descripcion = stringResource(R.string.home_registrar_serie_descripcion)
+            FeatureRow(
+                icon = Icons.Default.FitnessCenter,
+                iconColor = AzulGanarMusculo,
+                title = stringResource(R.string.home_registrar_serie_titulo),
+                description = stringResource(R.string.home_registrar_serie_descripcion)
             )
-            FilaCaracteristica(
-                icono = Icons.AutoMirrored.Filled.TrendingUp,
-                colorIcono = RosaResistencia,
-                titulo = stringResource(R.string.home_progreso_titulo),
-                descripcion = stringResource(R.string.home_progreso_descripcion)
+            FeatureRow(
+                icon = Icons.AutoMirrored.Filled.TrendingUp,
+                iconColor = RosaResistencia,
+                title = stringResource(R.string.home_progreso_titulo),
+                description = stringResource(R.string.home_progreso_descripcion)
             )
         }
 
@@ -127,7 +127,7 @@ fun HomeContent(modifier: Modifier = Modifier, onCreateAccountClick: () -> Unit)
  * Tiene el círculo naranja con la pesa, el título de bienvenida y un subtítulo.
  */
 @Composable
-fun CabeceraHome() {
+fun HomeHeader() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -173,17 +173,17 @@ fun CabeceraHome() {
  * Fila que muestra una cosa que se puede hacer en la app: un cuadrado de color con un icono
  * y, al lado, un título con una descripción corta.
  *
- * @param icono icono que va dentro del cuadrado.
- * @param colorIcono color de fondo del cuadrado.
- * @param titulo texto principal de la fila.
- * @param descripcion texto secundario que va debajo del título.
+ * @param icon icono que va dentro del cuadrado.
+ * @param iconColor color de fondo del cuadrado.
+ * @param title texto principal de la fila.
+ * @param description texto secundario que va debajo del título.
  */
 @Composable
-fun FilaCaracteristica(
-    icono: ImageVector,
-    colorIcono: Color,
-    titulo: String,
-    descripcion: String
+fun FeatureRow(
+    icon: ImageVector,
+    iconColor: Color,
+    title: String,
+    description: String
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -193,23 +193,23 @@ fun FilaCaracteristica(
             modifier = Modifier
                 .size(48.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(colorIcono),
+                .background(iconColor),
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = icono,
+                imageVector = icon,
                 contentDescription = null,
                 tint = Color.White
             )
         }
         Column {
             Text(
-                text = titulo,
+                text = title,
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground
             )
             Text(
-                text = descripcion,
+                text = description,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -222,7 +222,7 @@ fun FilaCaracteristica(
  */
 @Preview(name = "Inicio - Claro", showBackground = true, showSystemUi = true)
 @Composable
-fun PreviewHomeClaro() {
+fun PreviewHomeLight() {
     FitFoodTheme {
         HomeContent(onCreateAccountClick = {})
     }
@@ -233,7 +233,7 @@ fun PreviewHomeClaro() {
  */
 @Preview(name = "Inicio - Oscuro", showBackground = true, showSystemUi = true)
 @Composable
-fun PreviewHomeOscuro() {
+fun PreviewHomeDark() {
     FitFoodTheme(darkTheme = true) {
         HomeContent(onCreateAccountClick = {})
     }
@@ -244,9 +244,9 @@ fun PreviewHomeOscuro() {
  */
 @Preview(showBackground = true)
 @Composable
-fun PreviewCabeceraHome() {
+fun PreviewHomeHeader() {
     FitFoodTheme {
-        CabeceraHome()
+        HomeHeader()
     }
 }
 
@@ -255,14 +255,14 @@ fun PreviewCabeceraHome() {
  */
 @Preview(showBackground = true)
 @Composable
-fun PreviewFilaCaracteristica() {
+fun PreviewFeatureRow() {
     FitFoodTheme {
         Box(modifier = Modifier.padding(16.dp)) {
-            FilaCaracteristica(
-                icono = Icons.Default.EditNote,
-                colorIcono = NaranjaPerderPeso,
-                titulo = "Crea tus rutinas",
-                descripcion = "Arma rutinas a tu medida"
+            FeatureRow(
+                icon = Icons.Default.EditNote,
+                iconColor = NaranjaPerderPeso,
+                title = "Crea tus rutinas",
+                description = "Arma rutinas a tu medida"
             )
         }
     }

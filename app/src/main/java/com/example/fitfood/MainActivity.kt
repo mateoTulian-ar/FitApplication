@@ -35,8 +35,8 @@ class MainActivity : ComponentActivity() {
                     topBar = {
                         TopBar(
                             onBackClick = { navController.navigate(Routes.HOME) },
-                            onEditClick = { navController.navigate(Routes.editar(1)) },
-                            onRegistroClick = {navController.navigate(Routes.REGISTRO)},
+                            onEditClick = { navController.navigate(Routes.edit(1)) },
+                            onRegisterClick = {navController.navigate(Routes.REGISTER)},
                             onListClick = {navController.navigate(Routes.LIST)}
                         )
                     }
