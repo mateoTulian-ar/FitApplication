@@ -5,13 +5,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.fitfood.domain.error.routine.RoutineError
+import com.example.fitfood.domain.error.password.PasswordError
+import com.example.fitfood.domain.error.user.UserError
 import com.example.fitfood.domain.model.Objetive
 import com.example.fitfood.domain.model.Sex
 import com.example.fitfood.domain.model.User
 import com.example.fitfood.domain.repository.user.UserRepository
 import com.example.fitfood.domain.result.BaseResult
-import com.example.fitfood.domain.validator.UserValidator
+import com.example.fitfood.domain.validator.user.UserValidator
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.launch
@@ -112,9 +113,9 @@ class RegisterUserViewModel @Inject constructor(
      */
     fun onErrorDialogClosed() {
         uiState = uiState.copy(
-            nameError = RoutineError.None,
-            surnameError = RoutineError.None,
-            emailError = RoutineError.None
+            nameError = UserError.None,
+            surnameError = UserError.None,
+            emailError = UserError.None
         )
     }
 
@@ -122,12 +123,14 @@ class RegisterUserViewModel @Inject constructor(
         val nameValidation = validator.emptyName(uiState.name)
         val surnameValidation = validator.emptySurname(uiState.surname)
         val emailValidation = validator.invalidEmail(uiState.email)
+        val passwordValidation = validator.invalidPassword(uiState.password)
 
-        if (nameValidation != RoutineError.None || surnameValidation != RoutineError.None || emailValidation != RoutineError.None) {
+        if (nameValidation != UserError.None || surnameValidation != UserError.None || emailValidation != UserError.None || passwordValidation != PasswordError.None) {
             uiState = uiState.copy(
                 nameError = nameValidation,
                 surnameError = surnameValidation,
-                emailError = emailValidation
+                emailError = emailValidation,
+                passwordError = passwordValidation
             )
             return
         }

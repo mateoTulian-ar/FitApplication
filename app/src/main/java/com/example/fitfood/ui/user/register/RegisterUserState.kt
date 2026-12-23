@@ -1,7 +1,8 @@
 package com.example.fitfood.ui.user.register
 
-import com.example.fitfood.domain.error.routine.RoutineError
-import com.example.fitfood.domain.error.routine.RoutineException
+import com.example.fitfood.domain.error.password.PasswordError
+import com.example.fitfood.domain.error.user.UserError
+import com.example.fitfood.domain.error.user.UserException
 import com.example.fitfood.domain.model.Objetive
 import com.example.fitfood.domain.model.Sex
 
@@ -24,20 +25,21 @@ import com.example.fitfood.domain.model.Sex
  */
 data class RegisterUserState(
     val name: String = "",
-    val nameError: RoutineError = RoutineError.None,
+    val nameError: UserError = UserError.None,
 
     val surname: String = "",
-    val surnameError: RoutineError = RoutineError.None,
+    val surnameError: UserError = UserError.None,
 
     val email: String = "",
-    val emailError: RoutineError = RoutineError.None,
+    val emailError: UserError = UserError.None,
 
     val password: String = "",
+    val passwordError: PasswordError = PasswordError.None,
     val lookPassword: Boolean = false,
     val dateOfBirth: String = "",
     val selectedSex: Sex = Sex.OTRO,
     val selectedObjetive: Objetive = Objetive.GANAR_MUSCULO,
-    val notifications : Boolean = false,
+    val notifications: Boolean = false,
     val saved: Boolean = false,
-    val savedError: RoutineException? = null
+    val savedError: UserException? = null
 )

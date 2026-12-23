@@ -90,12 +90,12 @@ class InMemoryRoutineRepository @Inject constructor() : RoutineRepository {
         )
     }
 
-    override suspend fun getRoutines(): BaseResult<List<Routine>> {
+    override suspend fun getRoutines(): BaseResult<List<Routine>, RoutineException> {
         delay(2000)
         return BaseResult.Success(data = routinesList)
     }
 
-    override suspend fun getRoutine(id: Int): BaseResult<Routine> {
+    override suspend fun getRoutine(id: Int): BaseResult<Routine, RoutineException> {
         val routine = routinesList.find { it.id == id }
         return if (routine != null) {
             BaseResult.Success(routine)
@@ -104,7 +104,7 @@ class InMemoryRoutineRepository @Inject constructor() : RoutineRepository {
         }
     }
 
-    override suspend fun insert(routine: Routine): BaseResult<Unit> {
+    override suspend fun insert(routine: Routine): BaseResult<Unit, RoutineException> {
         val duplicate = routinesList.any { it.name.equals(routine.name, ignoreCase = true) }
 
         return if (duplicate) {
@@ -117,11 +117,11 @@ class InMemoryRoutineRepository @Inject constructor() : RoutineRepository {
         }
     }
 
-    override suspend fun update(routine: Routine): BaseResult<Unit> {
+    override suspend fun update(routine: Routine): BaseResult<Unit, RoutineException> {
         TODO("Not yet implemented")
     }
 
-    override suspend fun delete(id: Int): BaseResult<Unit> {
+    override suspend fun delete(id: Int): BaseResult<Unit, RoutineException> {
         val delete = routinesList.removeAll { it.id == id }
         return if (delete) {
             BaseResult.Success(Unit)

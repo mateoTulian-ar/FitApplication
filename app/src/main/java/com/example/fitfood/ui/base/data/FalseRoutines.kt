@@ -1,4 +1,4 @@
-package com.example.fitfood.ui.data
+package com.example.fitfood.ui.base.data
 
 import com.example.fitfood.domain.model.Exercise
 import com.example.fitfood.domain.model.MuscleGroup

@@ -5,7 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import com.example.fitfood.ui.data.FalseRoutines
+import com.example.fitfood.ui.base.data.FalseRoutines
 import com.example.fitfood.ui.navigation.Routes
 import com.example.fitfood.ui.routines.levelText
 import com.example.fitfood.ui.routines.objetiveText

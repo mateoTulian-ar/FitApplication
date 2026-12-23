@@ -38,7 +38,7 @@ import com.example.fitfood.R
 import com.example.fitfood.domain.model.Routine
 import com.example.fitfood.ui.base.screen.LoadingScreen
 import com.example.fitfood.ui.base.screen.NoDataScreen
-import com.example.fitfood.ui.data.FalseRoutines.falseRoutines
+import com.example.fitfood.ui.base.data.FalseRoutines.falseRoutines
 import com.example.fitfood.ui.routines.colorForGoal
 import com.example.fitfood.ui.routines.edit_routine.components.RoutineHeader
 import com.example.fitfood.ui.routines.iconForGoal

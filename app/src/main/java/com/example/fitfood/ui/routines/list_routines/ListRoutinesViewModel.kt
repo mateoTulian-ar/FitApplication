@@ -7,7 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.fitfood.domain.repository.routine.RoutineRepository
 import com.example.fitfood.domain.result.BaseResult
-import com.example.fitfood.ui.data.FalseRoutines
+import com.example.fitfood.ui.base.data.FalseRoutines
 import com.example.fitfood.ui.state.ProgressState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers

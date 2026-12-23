@@ -20,6 +20,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.fitfood.R
 import com.example.fitfood.domain.error.routine.RoutineError
+import com.example.fitfood.domain.error.user.UserError
 import com.example.fitfood.domain.model.Objetive
 import com.example.fitfood.domain.model.Sex
 import com.example.fitfood.ui.routines.objetiveText
@@ -158,10 +159,11 @@ private fun errorMessages(state: RegisterUserState): String {
         .filter { it.isError() }
         .map { error ->
             when (error) {
-                RoutineError.EmptyName -> stringResource(R.string.error_nombre_vacio)
-                RoutineError.EmptySurname -> stringResource(R.string.error_apellido_vacio)
-                RoutineError.InvalidEmail -> stringResource(R.string.error_email_invalido)
-                RoutineError.None -> ""
+                UserError.EmptyName -> stringResource(R.string.error_nombre_vacio)
+                UserError.EmptySurname -> stringResource(R.string.error_apellido_vacio)
+                UserError.InvalidEmail -> stringResource(R.string.error_email_invalido)
+                UserError.None -> ""
+                else -> {}
             }
         }
         .joinToString("\n")

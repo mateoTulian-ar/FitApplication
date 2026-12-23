@@ -45,4 +45,10 @@
     <string name="error_nombre_vacio">El nombre no puede estar vacío</string>
     <string name="error_apellido_vacio">Los apellidos no pueden estar vacíos</string>
     <string name="error_email_invalido">El email no es válido</string>
+
+    <!-- Errores de validación de las contraseñas -->
+    <string name="password_error_empty">La contraseña no puede ser vacía</string>
+    <string name="password_error_too_short">La contraseña debe tener mínimo 8 caracteres</string>
+    <string name="password_error_complex">La contraseña debe de tener mínimo una mayúscula, un número y un carácter especial</string>
+    <string name="password_error_none">Contraseña correcta</string>
 </resources>
