@@ -42,7 +42,8 @@ fun TextField(
     placeholder: String = "",
     keyboardType: KeyboardType = KeyboardType.Text,
     lines: Boolean = true,
-    linesMinimum: Int = 1
+    linesMinimum: Int = 1,
+    errorText: String? = null
 ) {
     OutlinedTextField(
         value = value,
@@ -59,7 +60,9 @@ fun TextField(
         singleLine = lines,
         minLines = linesMinimum,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth(),
+        isError = errorText != null,
+        supportingText = { if (errorText != null) Text(errorText)}
     )
 }
 
@@ -75,7 +78,8 @@ fun PreviewTextField() {
             onValueChange = {},
             label = "Nombre",
             icon = Icons.Default.Person,
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(16.dp),
+            errorText = "Error"
         )
     }
 }

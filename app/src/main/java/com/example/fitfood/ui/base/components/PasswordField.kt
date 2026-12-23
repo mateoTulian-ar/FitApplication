@@ -31,7 +31,8 @@ import com.example.fitfood.ui.theme.FitFoodTheme
 fun PasswordField(
     value: String,
     onValueChange: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    errorText: String? = null
 ) {
     OutlinedTextField(
         value = value,
@@ -47,7 +48,9 @@ fun PasswordField(
         visualTransformation = PasswordVisualTransformation(),
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth(),
+        isError = errorText != null,
+        supportingText = { if (errorText != null) Text(errorText) }
     )
 }
 

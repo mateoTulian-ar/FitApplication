@@ -44,14 +44,17 @@ fun UserData(
             onValueChange = registerUserEvents.onNameChange,
             label = "Nombre",
             icon = Icons.Default.Person,
-            placeholder = "Nombre"
+            placeholder = "Nombre",
+            errorText =
+                if (registerUserState.nameError.isError()) "El nombre no puede estar vacío" else null
         )
         TextField(
             value = registerUserState.surname,
             onValueChange = registerUserEvents.onSurnameChange,
             label = "Apellidos",
             icon = Icons.Default.Badge,
-            placeholder = "Apellidos"
+            placeholder = "Apellidos",
+            errorText = if (registerUserState.surnameError.isError()) "Los apellidos no pueden estar vacíos" else null
         )
 
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -61,13 +64,8 @@ fun UserData(
                 label = "Email",
                 icon = Icons.Default.Email,
                 placeholder = "correo@mail.com",
-                keyboardType = KeyboardType.Email
-            )
-            Text(
-                text = "Lo usarás para iniciar sesión",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 4.dp)
+                keyboardType = KeyboardType.Email,
+                errorText = if (registerUserState.emailError.isError()) "Formato incorrecto de email" else null
             )
         }
 
@@ -75,12 +73,8 @@ fun UserData(
             PasswordField(
                 value = registerUserState.password,
                 onValueChange = registerUserEvents.onPasswordChange,
-            )
-            Text(
-                text = "Usa letras, números y un símbolo",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 4.dp)
+                errorText = if (registerUserState.passwordError.isError())
+                    stringResource(registerUserState.passwordError.idErrorRes) else null
             )
         }
 

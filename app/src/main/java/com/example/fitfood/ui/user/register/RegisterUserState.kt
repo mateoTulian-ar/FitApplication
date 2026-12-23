@@ -41,5 +41,6 @@ data class RegisterUserState(
     val selectedObjetive: Objetive = Objetive.GANAR_MUSCULO,
     val notifications: Boolean = false,
     val saved: Boolean = false,
-    val savedError: UserException? = null
+    val savedError: UserException? = null,
+    val showDialog: Boolean = false
 )

@@ -137,37 +137,14 @@ fun RegisterUserContent(
         )
     }
 
-    // Si hay algún campo con error, se muestra el diálogo con todos los mensajes
-    val errorMessage = errorMessages(registerUserState)
-    if (errorMessage.isNotEmpty()) {
+    if (registerUserState.showDialog) {
         AlertDialogOK(
-            text = errorMessage,
+            text = "Rellena los campos obligatorios",
             onDismiss = registerUserEvents.onCloseErrorDialog
         )
     }
 }
 
-/**
- * Junta en un solo texto (una línea por error) los mensajes de los campos que están mal.
- * Devuelve un texto vacío si no hay errores.
- *
- * @param state estado actual del formulario.
- */
-@Composable
-private fun errorMessages(state: RegisterUserState): String {
-    return listOf(state.nameError, state.surnameError, state.emailError)
-        .filter { it.isError() }
-        .map { error ->
-            when (error) {
-                UserError.EmptyName -> stringResource(R.string.error_nombre_vacio)
-                UserError.EmptySurname -> stringResource(R.string.error_apellido_vacio)
-                UserError.InvalidEmail -> stringResource(R.string.error_email_invalido)
-                UserError.None -> ""
-                else -> {}
-            }
-        }
-        .joinToString("\n")
-}
 
 /**
  * Preview del selector de sexo con una lista de ejemplo.

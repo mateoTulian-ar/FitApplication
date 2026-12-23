@@ -113,13 +113,12 @@ class RegisterUserViewModel @Inject constructor(
      */
     fun onErrorDialogClosed() {
         uiState = uiState.copy(
-            nameError = UserError.None,
-            surnameError = UserError.None,
-            emailError = UserError.None
+            showDialog = false
         )
     }
 
     fun saveUser() {
+        clearErrors()
         val nameValidation = validator.emptyName(uiState.name)
         val surnameValidation = validator.emptySurname(uiState.surname)
         val emailValidation = validator.invalidEmail(uiState.email)
@@ -130,7 +129,8 @@ class RegisterUserViewModel @Inject constructor(
                 nameError = nameValidation,
                 surnameError = surnameValidation,
                 emailError = emailValidation,
-                passwordError = passwordValidation
+                passwordError = passwordValidation,
+                showDialog = true
             )
             return
         }
@@ -153,5 +153,14 @@ class RegisterUserViewModel @Inject constructor(
                 is BaseResult.Error -> uiState.copy(savedError = result.exception)
             }
         }
+    }
+
+    fun clearErrors() {
+        uiState = uiState.copy(
+            nameError = UserError.None,
+            surnameError = UserError.None,
+            emailError = UserError.None,
+            passwordError = PasswordError.None
+        )
     }
 }

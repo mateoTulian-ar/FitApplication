@@ -14,5 +14,5 @@ object PasswordValidator {
 }
 
 private fun validatePattern(value: String): Boolean {
-    return value.matches((Regex("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[?@#!+-]).+$")))
+    return value.matches((Regex("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9\\s]).+$")))
 }
